@@ -148,7 +148,7 @@ TUTOR_KO = {
     'great1': '대단해! 블럭을 얻었어!',
     'great2': '정말 잘 읽었어!',
     'great3': '해냈어! 최고야!',
-    'goodtry': '좋아, 잘했어!',
+    'goodtry': '괜찮아, 다음엔 잘할 수 있어!',   # user 2026-12-02: a miss's consolation, not praise
     'again': '다시 해 보자! 잘 들어 봐.',
     'louder': '잘 안 들려. 크게 말해 봐!',
     'tapmic': '마이크를 누르고 말해 봐!',

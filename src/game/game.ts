@@ -21,6 +21,7 @@ import type { Got, Hud } from '../ui/hud';
 import cardList from '../data/cards.json';
 import { rng, shuffle } from './anim';
 import { Cheer } from './cheer';
+import { Praise } from './praise';
 import { collapse } from './collapse';
 import type { Stage } from './stage';
 import { LEVELS, loadLevel, mFor, nextLevel, verdict, type Level } from './levels';
@@ -32,6 +33,7 @@ type HearResult = 'ok' | 'miss' | 'silence' | 'nomic' | 'again' | 'cant' | 'off'
 /** how a say turn ended: only 'read' wins the block ('jump' = the jump button, 'tried' = two wrong tries, 'quiet' =
  *  silence twice, 'cant' = no microphone or nothing to judge the reading with) */
 type ReadEnd = 'read' | 'jump' | 'tried' | 'quiet' | 'cant';
+/** praise lines: only at a player's first success and every 3rd in a row (praise.ts) */
 const GREAT = ['t:great1', 't:great2', 't:great3'];
 const IDLE_HINT_MS = 16000;
 /** no touch for this long in a turn: the arrows around the tower (they show it can be turned) */
@@ -109,6 +111,8 @@ export class Game {
   private unread = 0;
   private startedAt = 0;
   private greatIdx = 0;
+  /** who gets a praise line now (praise.ts): a right block picked and a word read are each a success */
+  private praise = new Praise(2);
   private mic: Mic | null = null;
   private cheer: Cheer;
 
@@ -221,6 +225,7 @@ export class Game {
     this.abort();
     const s = this.session;
     this.players = [{ got: [], strikes: 0, lost: 0 }, { got: [], strikes: 0, lost: 0 }]; this.turn = 0; this.greatIdx = 0;
+    this.praise.reset();
     this.jumpTold = false; this.unread = 0; this.startedAt = performance.now();
     this.playingN = this.lv.level; this.playing = LEVELS[this.playingN - 1];
     this.hud.reset(); this.hud.setLevel(this.playingN, this.playing.strikes);
@@ -301,8 +306,9 @@ export class Game {
     sfx('slide');
     this.fox.speakAs('happy'); this.fox.gesture('happy', 1600);
     // "Perfect! Pull it out!" plays to its end: the read prompt waits for it instead of cutting it mid-word (a block
-    // without a picture card, the Korean line: it was still talking when the prompt came)
-    const perfect = say(['t:perfect']);
+    // without a picture card, the Korean line: it was still talking when the prompt came) - a praise line, so only when
+    // this success gets one (praise.ts); otherwise the slide, the stars and the fox's hop say it
+    const perfect = this.praise.success(this.turn) ? say(['t:perfect']) : Promise.resolve(true);
     // golden stars twinkle off its end while it slides out, as on the title (user: "인트로화면처럼 젠가 블럭 뺐을때는 별 파티클")
     await this.tower.pullOut(b, (x, y) => this.confetti.sparkle(x, y, 2, true));
     if (!this.alive(s)) return;
@@ -335,6 +341,8 @@ export class Game {
     this.hud.showRead(true); this.hud.micState('idle');
     const read = await this.readLoop(b, s);
     if (!read || !this.alive(s)) return;
+    // no reading (jump, two wrong tries, silence): the run of successes starts again - not when nothing could judge it
+    if (read !== 'read' && read !== 'cant') this.praise.miss(this.turn);
     if (read !== 'read') { await this.noBlock(b, s, read, !!pic); return; }
     // read it — the card turns back into the block, and the block flies onto the player's pile (user: "발음하면 이제
     // 다시 이미지 카드가 돌아서 블럭이 플레이어한테 가서 쌓이면")
@@ -343,7 +351,8 @@ export class Game {
     const c = this.stage.project(b.mesh.position);
     this.confetti.burst(c.x, c.y, 170);
     this.fox.speakAs('cheer'); this.fox.gesture('cheer', 2600); this.fox.hop();
-    const talk = say([GREAT[this.greatIdx++ % GREAT.length]!]);
+    // the praise line only when this success gets one (praise.ts); the jingle, confetti and the fox's cheer always
+    const talk = this.praise.success(this.turn) ? say([GREAT[this.greatIdx++ % GREAT.length]!]) : Promise.resolve(true);
     await wait(pic ? 450 : 700);
     if (!this.alive(s)) return;
     this.cheer.stop();                     // the glow and the rays go with the card
@@ -373,7 +382,8 @@ export class Game {
 
   /** The word was not read — the jump button, two wrong tries ("Good try!"), silence, or nothing to judge it with:
    *  nobody gets the block (phonics-kit rule 2026-11-22, user: "넘어가되 보상 없음"). The card turns back into the
-   *  block, it shrinks away where it floats, and the turn passes. */
+   *  block, it shrinks away where it floats, and the turn passes. ("Good try!" is a miss's consolation, not praise:
+   *  it is not gated by praise.ts - user 2026-12-02.) */
   private async noBlock(b: Block, s: number, why: ReadEnd, pic: boolean) {
     this.unread++;
     this.log(`no block ${b.word.w} (${why})`);
@@ -437,6 +447,7 @@ export class Game {
         if (r === 'again') { this.fox.speakAs('say'); await this.sayCut([w]); continue; }
         this.hud.micState('miss');
         if (r === 'miss') {
+          this.praise.miss(this.turn);
           if (++misses >= MAX_MISSES) return 'tried';
           this.fox.speakAs('talk');
           await this.sayCut(['t:again', 0.15, w]);
@@ -577,6 +588,7 @@ export class Game {
     // one more ✕ on this player's card
     const p = this.turn, me = this.players[p];
     me.strikes++;
+    this.praise.miss(p);
     // and the newest collected block goes, if there is one (user 2026-11-22: "게임을 하기위해서 점수나 횟수 차감은
     // 있어야하는데"): it leaves the player's pile with a "−1" and the count drops. The ✕ rules stay as they are
     const lost = me.got.pop();
