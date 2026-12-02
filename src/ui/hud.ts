@@ -8,7 +8,6 @@ import handUrl from '../assets/hand.webp';
 import { starsFor } from './rewards';
 import { ANI_ART } from './animals';
 import { blockImg } from './blockshot';
-import { FoxSay } from './foxsay';
 
 /** a phone held sideways — the same query as style.css's phone block */
 const PHONE_LANDSCAPE = '(orientation: landscape) and (max-height: 500px) and (pointer: coarse)';
@@ -23,7 +22,6 @@ export class Hud {
   /** each player's animal (ui/animals.ts id) */
   private animals: [string, string] = ['bunny', 'kitty'];
   /** the fox's speech bubble (replaces the old "Player 1's Turn" banner) */
-  readonly foxSay = new FoxSay($('#foxSay'));
   private read = $('#read');
   private mic = $('#btnMic');
   private jumpBtn = $('#btnJump');
@@ -65,7 +63,7 @@ export class Hud {
   }
 
   screen(name: 'intro' | 'title' | 'game' | 'result') { this.app.dataset.screen = name; }
-  busy(on: boolean) { this.app.classList.toggle('busy', on); if (on) this.foxSay.release(); }
+  busy(on: boolean) { this.app.classList.toggle('busy', on); }
 
   reset() {
     this.cards.forEach((c) => { c.querySelector('.num')!.textContent = '0'; c.querySelector('.chips')!.innerHTML = ''; });
@@ -73,7 +71,6 @@ export class Hud {
     $('#result').hidden = true;
     this.showRead(false);
     this.hideCard();
-    this.foxSay.clear();
   }
 
   /** the game's level under the logo (display only — levels.ts), and the ✕ marks a player has at it (2 at level 6) */
@@ -93,13 +90,11 @@ export class Hud {
     });
   }
 
-  /** whose turn: their card lights up (the fox calls it, and its bubble keeps the call up — foxTurn) */
+  /** whose turn: their card lights up (the fox says it; no speech bubble — user 2026-12-02 "말풍선 필요없으면 빼") */
   setTurn(p: number, animate = true) {
     this.cards.forEach((c, i) => { c.classList.toggle('active', i === p); c.classList.toggle('idle', i !== p); });
     if (animate) { const a = this.cards[p].querySelector('.avatar')!; a.classList.remove('pop'); void (a as HTMLElement).offsetWidth; a.classList.add('pop'); }
   }
-  /** a turn starts: the fox's "Player N, your turn!" bubble stays up until a block is picked */
-  foxTurn(p: number) { this.foxSay.turn(p); }
 
   /** centre of a player's score (where collected blocks fly) in CSS px */
   cardTarget(p: number) {
@@ -208,7 +203,6 @@ export class Hud {
   /** the animals the players picked on the title: their cards and the result book show them */
   setAnimals(a: [string, string]) {
     this.animals = a;
-    this.foxSay.animals = a;
     this.cards.forEach((c, p) => { const im = c.querySelector<HTMLImageElement>('.avatar .ani'); if (im) im.src = ANI_ART[a[p]]; });
   }
 

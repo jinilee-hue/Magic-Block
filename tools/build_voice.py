@@ -133,24 +133,24 @@ TUTOR_KO = {
     'a_kitty': '고양이!',
     'a_puppy': '강아지!',
     'a_panda': '판다!',
-    'welcome': '자, 매직 블록을 시작하자!',
+    'welcome': '자, 매직 블록 시작해 볼까?',
     'howto1': '친구랑 번갈아 가며 하는 거야.',
-    'howto2': '블럭을 빼서 단어를 읽으면, 그 블럭은 네 거야!',
-    'howto3': '블럭을 더 많이 모으면 이겨!',
-    'howto4': '그런데 틀린 블럭을 세 번 고르면, 탑이 와르르 무너져!',
+    'howto2': '블록을 빼서 단어를 읽으면 그 블록은 네 거야!',
+    'howto3': '블록을 더 많이 모으면 이기는 거야!',
+    'howto4': '그런데 틀린 블록을 세 번 고르면 탑이 와르르 무너져!',
     'rule': ('m으로 시작하는 블럭을 찾아봐!', '엠으로 시작하는 블럭을 찾아봐!'),
-    'rotate': '탑을 돌려서 블럭을 모두 살펴봐!',
+    'rotate': '탑을 돌려서 블록을 모두 살펴봐!',
     'turn1': '플레이어 1, 네 차례야!',
     'turn2': '플레이어 2, 네 차례야!',
     'look': ('m을 찾아봐!', '엠을 찾아봐!'),
     'perfect': '딩동댕! 쏙 빼 봐!',
     'sayit': '이제 단어를 읽어 봐.',
-    'great1': '대단해! 블럭을 얻었어!',
+    'great1': '대단해! 블록을 얻었어!',
     'great2': '정말 잘 읽었어!',
     'great3': '해냈어! 최고야!',
     'goodtry': '괜찮아, 다음엔 잘할 수 있어!',   # user 2026-12-02: a miss's consolation, not praise
     'again': '다시 해 보자! 잘 들어 봐.',
-    'louder': '잘 안 들려. 크게 말해 봐!',
+    'louder': '잘 안 들렸어. 조금 더 크게 말해 줄래?',
     'tapmic': '마이크를 누르고 말해 봐!',
     'nomic': '소리 내어 읽어 봐!',
     'uhoh': '앗!',
@@ -158,13 +158,13 @@ TUTOR_KO = {
     'notm': ('m이 아니야!', '엠이 아니야!'),
     'allout': ('와! m 블럭을 모두 뺐어!', '와! 엠 블럭을 모두 뺐어!'),
     'watch': '이제 탑을 잘 봐!',
-    'win1': '플레이어 1 승리!',
-    'win2': '플레이어 2 승리!',
+    'win1': '플레이어 1이 이겼어!',
+    'win2': '플레이어 2가 이겼어!',
     'tie': '비겼어! 둘 다 정말 잘했어!',
-    'playagain': '한 번 더 하자!',
+    'playagain': '한 번 더 해 볼까?',
     'strike2': '조심해! 한 번만 더 틀리면 탑이 무너져!',
     'strike3': '이런! 세 번 틀렸어. 탑이 무너진다!',
-    'jump': '넘어가고 싶으면 점프 버튼을 눌러!',
+    'jump': '어려우면 점프 버튼을 눌러서 넘어가도 돼!',
 }
 assert set(TUTOR_KO) == set(TUTOR), f'Korean lines missing/extra: {set(TUTOR) ^ set(TUTOR_KO)}'
 ko_say = lambda v: v[1] if isinstance(v, tuple) else v
@@ -424,7 +424,8 @@ for L in sorted(set(letters) | {'m'}):
 voice = {'engine': 'edge', 'voice': VOICE, 'word': [WORD_RATE, WORD_PITCH], 'tutor': [TUTOR_RATE, TUTOR_PITCH]} if ENGINE == 'edge' \
     else {'engine': 'phonics-api', 'voice': tts_voice.TUTOR_VOICE, 'shape': tts_voice.TUTOR_SHAPE} if ENGINE == 'phonics-api' \
     else {'engine': 'company-tts', 'voice': QWEN_VOICE}
-# 'lines' = what each tutor line says, for the fox's speech bubble (ui/foxsay.ts); 'lines_ko' = the same in Korean
+# 'lines' = what each tutor line says (the text the voice was made from; the fox has no speech bubble since 2026-12-02);
+# 'lines_ko' = the same in Korean
 JSON_OUT.write_text(json.dumps({**voice, 'clips': manifest, 'lines': TUTOR, 'lines_ko': {k: ko_show(v) for k, v in TUTOR_KO.items()}},
                                indent=0, ensure_ascii=False), encoding='utf-8')
 d = sorted((v[3], k) for k, v in manifest.items())

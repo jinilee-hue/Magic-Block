@@ -302,34 +302,6 @@ svg { display: block; }
 /* a happy bounce in place — squash and stretch from the feet, no jump (user: "위아래 점프하는거 말고") */
 .fox.hop { animation: hop .55s ease-out; }
 @keyframes hop { 30% { scale: 1.04 .955; } 62% { scale: .985 1.025; } }
-/* the fox's speech bubble (ui/foxsay.ts): grows out of its head; placed in % of the fox box so it follows every fox size.
-   Only on the game screen. The turn call carries that player's animal and colour. */
-.fox-say { --pc: var(--p1); --pd: var(--p1-deep); --ps: var(--p1-soft); position: absolute; left: 0; right: 0; bottom: 96.5%; height: 0;
-  pointer-events: none; transform-origin: 36% 100%; }
-.fox-say.p2 { --pc: var(--p2); --pd: var(--p2-deep); --ps: var(--p2-soft); }
-.fox-say[hidden], .app:not([data-screen="game"]) .fox-say { display: none; }
-.fs-bubble { position: absolute; right: 26%; bottom: calc(1.9 * var(--u)); width: max-content; min-width: calc(26 * var(--u)); max-width: calc(42 * var(--u));
-  display: flex; align-items: center; gap: calc(1.4 * var(--u)); padding: calc(1.5 * var(--u)) calc(2.6 * var(--u)); border-radius: calc(3.4 * var(--u));
-  background: #fff; color: #4a3c78; font-weight: 800; font-size: calc(3.1 * var(--u)); line-height: 1.28; text-wrap: balance; }
-.fs-tail { position: absolute; left: 33%; bottom: calc(.3 * var(--u)); width: calc(3.8 * var(--u)); height: calc(2.6 * var(--u)); background: #fff;
-  clip-path: polygon(0 0, 100% 0, 38% 100%); }
-.fs-ava { display: none; flex: none; width: calc(6.4 * var(--u)); aspect-ratio: 1; border-radius: 50%; place-items: center; }
-.fox-say.turn .fs-ava { display: grid; }
-.fox-say.turn .fs-bubble { background: var(--pc); color: #fff; text-shadow: 0 calc(.2 * var(--u)) 0 rgba(0, 0, 0, .18); }
-.fox-say.turn .fs-tail { background: var(--pc); }
-.fs-word { font-family: var(--font-word); font-weight: 700; color: #7a5af5; background: #f1ecff; border-radius: calc(.8 * var(--u)); padding: 0 calc(.6 * var(--u)); }
-.fs-snd { font-style: normal; color: #ff5f9e; }
-.fox-say.pop { animation: fsIn .4s cubic-bezier(.3,1.6,.5,1) both; }
-.fox-say.off { opacity: 0; transition: opacity .25s; }
-@keyframes fsIn { from { opacity: 0; transform: translateY(calc(1.4 * var(--u))) scale(.7); } }
-/* portrait: the tower's lower layers reach right up to the fox, so the bubble keeps to the strip right of the tower —
-   narrower, flush with the fox's right edge, long lines wrap upward */
-@media (max-aspect-ratio: 1/1) {
-  .fs-bubble { right: 0; min-width: 0; max-width: calc(26 * var(--u)); gap: calc(1 * var(--u)); padding: calc(1.2 * var(--u)) calc(1.9 * var(--u));
-    border-radius: calc(3 * var(--u)); font-size: calc(2.9 * var(--u)); }
-  .fs-ava { width: calc(5.4 * var(--u)); }
-}
-
 /* ── title (option A the user picked) ────────────────── */
 /* the game's own tower on the painted table, the logo and the START art centred over it (stage.ts sets --table-x,
    ui/title.ts --tower-mid), the fox waving on the right */
@@ -677,7 +649,6 @@ svg { display: block; }
   #p1 { left: calc(17px + env(safe-area-inset-left)); }    /* 12 px even while the turn's card is scaled up 6 % */
   #p2 { right: calc(17px + env(safe-area-inset-right)); }
   .fox { right: calc(3 * var(--u) + env(safe-area-inset-right)); }
-  .fs-bubble { max-width: 190px; padding: 6px 11px; font-size: 12px; }
   /* title: START 190 px wide — its pill 64 px tall under the art's stars (2026-11-26 round 2: the user OK'd bigger play
      controls for 5-year-olds, about 1.5 cm, in the same places — only bigger where they fit; the corner buttons, SKIP and
      ✕ keep the sizes above) */
