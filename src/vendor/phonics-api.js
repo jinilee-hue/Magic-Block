@@ -170,6 +170,10 @@
   // Korean unreleased end p is heard as m ("맵" -> "m ae m", which sat nearer to "man")
   const NEAR = new Set(['ih iy', 'ih eh', 'iy ey', 'ah aa', 'ah ao', 'aa ao', 'ah uh', 'uw uh', 'eh ae', 'eh ey', 'ow ao', 'er r', 'n ng', 'm n',
     'g k', 'b p', 'd t', 'm b', 'n d', 'p m',
+    // children's and Korean speakers' fricatives (user 2026-12-09: "아이들이 발음이 부정확할수두 있어서 판정 너무 까다롭게
+    // 하지마"): the server hears a child's f as s (fan, fish, feather — lesson 9), a Korean f comes out as p (판), v as b,
+    // b / v as dh (van, bat), and s lisped as th
+    'f s', 'f p', 'f th', 'v b', 'v dh', 'b dh', 's th', 'z s',
     // Korean-accented r (user 2026-11-22: "eyecatch 거울 발화인식 잘 못하는거 같아"): 미러 is heard 'm iy dx ao' — the r a flap, the
     // -er an open 어 vowel (ah/ao/aa) — and was judged 'meat'. The flap is near r, t and d; the r-coloured er near those vowels
     // (not dx~t: 미트 'meat' and 미러 'mirror' differ exactly there)

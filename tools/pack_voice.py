@@ -80,6 +80,10 @@ def sources():
             by.setdefault(e['w'].lower(), (pk['tb_id'], e['audio']))
         if pk['sound'] and pk['sound']['audio']:
             sounds.append((pk['tb_id'], pk['sound']['text'], pk['sound']['audio']))
+    # words no lesson pack has, with an approved Constella recording of their own (user 2026-12-09: "콘스텔라에 있으면 그거 써"):
+    # fetched from Constella's public asset path into design/constella/ (rug = 'p-NOUN_rug_pronunciation.mp3', e-poly 10-29)
+    for f in sorted((ROOT / 'design/constella').glob('*.mp3')):
+        by.setdefault(f.stem.lower(), ('constella', str(f)))
     return by, sounds, packs
 
 
