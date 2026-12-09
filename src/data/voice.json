@@ -122,63 +122,63 @@
 ],
 "w:pan": [
 "w_pan.mp3",
-0.0,
-1.804,
-0.888
+0.47,
+0.62,
+1.066
 ],
 "w:van": [
 "w_van.mp3",
-0.0,
-1.374,
-0.888
+0.47,
+0.587,
+1.042
 ],
 "w:fan": [
 "w_fan.mp3",
-0.0,
-1.076,
-0.96
+0.48,
+0.551,
+1.008
 ],
 "w:cap": [
 "w_cap.mp3",
-0.01,
-1.174,
-0.83
+0.47,
+0.51,
+0.946
 ],
 "w:tap": [
 "w_tap.mp3",
-0.0,
-1.309,
-0.888
+0.47,
+0.566,
+0.946
 ],
 "w:cat": [
 "w_cat.mp3",
-0.0,
-1.218,
-0.816
+0.47,
+0.563,
+0.97
 ],
 "w:hat": [
 "w_hat.mp3",
-0.0,
-1.006,
-0.816
+0.47,
+0.561,
+0.946
 ],
 "w:bat": [
 "w_bat.mp3",
-0.0,
-1.03,
-0.744
+0.47,
+0.662,
+0.994
 ],
 "w:hop": [
 "w_hop.mp3",
-0.02,
-1.085,
-0.796
+0.49,
+0.373,
+0.95
 ],
 "w:pop": [
 "w_pop.mp3",
-0.02,
-0.899,
-0.868
+0.47,
+0.415,
+0.874
 ],
 "w:rug": [
 "w_rug.mp3",
@@ -188,27 +188,27 @@
 ],
 "w:tail": [
 "w_tail.mp3",
-0.0,
-1.409,
-0.84
+0.47,
+0.49,
+0.922
 ],
 "w:turkey": [
 "w_turkey.mp3",
-0.0,
-0.895,
-0.84
+0.47,
+0.456,
+0.97
 ],
 "w:spoon": [
 "w_spoon.mp3",
-0.0,
-1.037,
-0.912
+0.48,
+0.521,
+1.104
 ],
 "w:sit": [
 "w_sit.mp3",
-0.0,
-1.11,
-0.84
+0.47,
+0.457,
+0.922
 ],
 "w:lid": [
 "w_lid.mp3",
@@ -266,15 +266,567 @@
 ],
 "w:sun": [
 "w_sun.mp3",
-0.0,
-0.903,
-0.96
+0.47,
+0.667,
+0.922
 ],
 "w:dog": [
 "w_dog.mp3",
+0.47,
+0.535,
+0.97
+],
+"w:ant": [
+"w_ant.mp3",
+0.47,
+0.589,
+0.946
+],
+"w:apple": [
+"w_apple.mp3",
+0.47,
+0.677,
+0.898
+],
+"w:ax": [
+"w_ax.mp3",
+0.47,
+0.677,
+1.09
+],
+"w:bag": [
+"w_bag.mp3",
+0.48,
+0.567,
+1.008
+],
+"w:cab": [
+"w_cab.mp3",
+0.08,
+0.612,
+0.928
+],
+"w:can": [
+"w_can.mp3",
+0.47,
+0.575,
+1.042
+],
+"w:jam": [
+"w_jam.mp3",
+0.48,
+0.636,
+1.08
+],
+"w:bed": [
+"w_bed.mp3",
+0.48,
+0.505,
+0.936
+],
+"w:bite": [
+"w_bite.mp3",
+0.47,
+0.518,
+0.922
+],
+"w:log": [
+"w_log.mp3",
+0.38,
+0.402,
+1.036
+],
+"w:nose": [
+"w_nose.mp3",
+0.48,
+0.535,
+1.056
+],
+"w:pin": [
+"w_pin.mp3",
+0.47,
+0.628,
+0.874
+],
+"w:pot": [
+"w_pot.mp3",
+0.47,
+0.424,
+0.922
+],
+"w:run": [
+"w_run.mp3",
+0.47,
+0.668,
+0.898
+],
+"w:slide": [
+"w_slide.mp3",
+0.47,
+0.554,
+1.09
+],
+"w:swing": [
+"w_swing.mp3",
+0.47,
+0.512,
+1.09
+],
+"w:big": [
+"w_big.mp3",
+0.47,
+0.448,
+0.922
+],
+"w:fin": [
+"w_fin.mp3",
+0.47,
+0.605,
+0.97
+],
+"w:hit": [
+"w_hit.mp3",
+0.47,
+0.502,
+0.826
+],
+"w:cup": [
+"w_cup.mp3",
+0.47,
+0.477,
+0.85
+],
+"w:cut": [
+"w_cut.mp3",
+0.47,
+0.489,
+0.826
+],
+"w:feet": [
+"w_feet.mp3",
+0.47,
+0.497,
+0.946
+],
+"w:saw": [
+"w_saw.mp3",
+0.47,
+0.502,
+0.994
+],
+"w:seal": [
+"w_seal.mp3",
+0.46,
+0.632,
+0.98
+],
+"w:see": [
+"w_see.mp3",
+0.47,
+0.568,
+0.898
+],
+"w:sink": [
+"w_sink.mp3",
+0.48,
+0.447,
+1.08
+],
+"w:sip": [
+"w_sip.mp3",
 0.0,
-1.015,
-0.768
+1.288,
+0.672
+],
+"w:soap": [
+"w_soap.mp3",
+0.47,
+0.443,
+0.922
+],
+"w:sock": [
+"w_sock.mp3",
+0.47,
+0.518,
+0.97
+],
+"w:soup": [
+"w_soup.mp3",
+0.49,
+0.455,
+0.95
+],
+"w:ball": [
+"w_ball.mp3",
+0.47,
+0.448,
+0.922
+],
+"w:bone": [
+"w_bone.mp3",
+0.47,
+0.596,
+1.066
+],
+"w:clock": [
+"w_clock.mp3",
+0.47,
+0.428,
+0.946
+],
+"w:rock": [
+"w_rock.mp3",
+0.0,
+1.193,
+0.744
+],
+"w:ink": [
+"w_ink.mp3",
+0.47,
+0.506,
+0.874
+],
+"w:lip": [
+"w_lip.mp3",
+0.47,
+0.461,
+0.994
+],
+"w:tip": [
+"w_tip.mp3",
+0.47,
+0.469,
+0.826
+],
+"w:tree": [
+"w_tree.mp3",
+0.47,
+0.681,
+0.994
+],
+"w:dip": [
+"w_dip.mp3",
+0.47,
+0.43,
+0.874
+],
+"w:table": [
+"w_table.mp3",
+0.47,
+0.663,
+1.018
+],
+"w:tent": [
+"w_tent.mp3",
+0.47,
+0.649,
+0.85
+],
+"w:tie": [
+"w_tie.mp3",
+0.47,
+0.633,
+0.898
+],
+"w:tiger": [
+"w_tiger.mp3",
+0.47,
+0.562,
+0.946
+],
+"w:toast": [
+"w_toast.mp3",
+0.47,
+0.521,
+1.018
+],
+"w:toe": [
+"w_toe.mp3",
+0.47,
+0.538,
+0.874
+],
+"w:toy": [
+"w_toy.mp3",
+0.47,
+0.447,
+0.898
+],
+"w:tub": [
+"w_tub.mp3",
+0.47,
+0.575,
+0.874
+],
+"w:turtle": [
+"w_turtle.mp3",
+0.47,
+0.552,
+0.898
+],
+"w:six": [
+"w_six.mp3",
+0.47,
+0.583,
+1.018
+],
+"w:pie": [
+"w_pie.mp3",
+0.48,
+0.502,
+0.888
+],
+"w:nail": [
+"w_nail.mp3",
+0.47,
+0.521,
+0.97
+],
+"w:paint": [
+"w_paint.mp3",
+0.47,
+0.478,
+0.85
+],
+"w:pat": [
+"w_pat.mp3",
+0.47,
+0.614,
+0.898
+],
+"w:peach": [
+"w_peach.mp3",
+0.47,
+0.635,
+0.97
+],
+"w:pencil": [
+"w_pencil.mp3",
+0.47,
+0.619,
+0.946
+],
+"w:bus": [
+"w_bus.mp3",
+0.47,
+0.652,
+0.922
+],
+"w:sat": [
+"w_sat.mp3",
+0.47,
+0.629,
+1.042
+],
+"w:fat": [
+"w_fat.mp3",
+0.48,
+0.474,
+0.984
+],
+"w:nap": [
+"w_nap.mp3",
+0.47,
+0.558,
+1.066
+],
+"w:nest": [
+"w_nest.mp3",
+0.47,
+0.519,
+0.97
+],
+"w:net": [
+"w_net.mp3",
+0.47,
+0.56,
+1.09
+],
+"w:nut": [
+"w_nut.mp3",
+0.47,
+0.433,
+0.946
+],
+"w:lap": [
+"w_lap.mp3",
+0.04,
+0.462,
+0.896
+],
+"w:wet": [
+"w_wet.mp3",
+0.46,
+0.586,
+1.076
+],
+"w:fish": [
+"w_fish.mp3",
+0.48,
+0.559,
+0.912
+],
+"w:inch": [
+"w_inch.mp3",
+0.47,
+0.538,
+0.97
+],
+"w:flower": [
+"w_flower.mp3",
+0.48,
+0.501,
+1.08
+],
+"w:top": [
+"w_top.mp3",
+0.47,
+0.488,
+0.898
+],
+"w:cake": [
+"w_cake.mp3",
+0.47,
+0.522,
+0.874
+],
+"w:car": [
+"w_car.mp3",
+0.47,
+0.512,
+0.898
+],
+"w:comb": [
+"w_comb.mp3",
+0.47,
+0.456,
+0.97
+],
+"w:cook": [
+"w_cook.mp3",
+0.47,
+0.458,
+0.85
+],
+"w:cow": [
+"w_cow.mp3",
+0.48,
+0.578,
+0.888
+],
+"w:brown": [
+"w_brown.mp3",
+0.47,
+0.613,
+1.09
+],
+"w:gray": [
+"w_gray.mp3",
+0.47,
+0.481,
+0.994
+],
+"w:nine": [
+"w_nine.mp3",
+0.47,
+0.671,
+1.114
+],
+"w:seed": [
+"w_seed.mp3",
+0.47,
+0.533,
+0.97
+],
+"w:tan": [
+"w_tan.mp3",
+0.47,
+0.497,
+0.946
+],
+"w:feather": [
+"w_feather.mp3",
+0.47,
+0.517,
+1.018
+],
+"w:fit": [
+"w_fit.mp3",
+0.48,
+0.473,
+0.888
+],
+"w:foot": [
+"w_foot.mp3",
+0.48,
+0.391,
+0.864
+],
+"w:fork": [
+"w_fork.mp3",
+0.47,
+0.38,
+1.042
+],
+"w:boot": [
+"w_boot.mp3",
+0.47,
+0.374,
+0.97
+],
+"w:elephant": [
+"w_elephant.mp3",
+0.48,
+0.516,
+1.128
+],
+"w:tooth": [
+"w_tooth.mp3",
+0.47,
+0.632,
+0.97
+],
+"w:dad": [
+"w_dad.mp3",
+0.47,
+0.515,
+0.97
+],
+"w:desk": [
+"w_desk.mp3",
+0.47,
+0.747,
+1.042
+],
+"w:dig": [
+"w_dig.mp3",
+0.47,
+0.434,
+0.946
+],
+"w:door": [
+"w_door.mp3",
+0.47,
+0.627,
+1.018
+],
+"w:dry": [
+"w_dry.mp3",
+0.47,
+0.566,
+1.066
+],
+"w:duck": [
+"w_duck.mp3",
+0.47,
+0.479,
+0.898
+],
+"w:happy": [
+"w_happy.mp3",
+0.48,
+0.685,
+0.912
 ],
 "t:hello": [
 "t_hello.mp3",
@@ -516,6 +1068,156 @@
 1.044,
 2.568
 ],
+"t:rule_s": [
+"t_rule_s.mp3",
+0.04,
+0.939,
+2.192
+],
+"t:look_s": [
+"t_look_s.mp3",
+0.01,
+0.7,
+1.166
+],
+"t:allout_s": [
+"t_allout_s.mp3",
+0.01,
+0.928,
+2.51
+],
+"t:rule_t": [
+"t_rule_t.mp3",
+0.04,
+0.851,
+2.168
+],
+"t:look_t": [
+"t_look_t.mp3",
+0.0,
+0.877,
+1.152
+],
+"t:allout_t": [
+"t_allout_t.mp3",
+0.02,
+0.927,
+2.62
+],
+"t:rule_p": [
+"t_rule_p.mp3",
+0.04,
+0.791,
+2.096
+],
+"t:look_p": [
+"t_look_p.mp3",
+0.0,
+0.851,
+1.08
+],
+"t:allout_p": [
+"t_allout_p.mp3",
+0.01,
+0.856,
+2.534
+],
+"t:rule_n": [
+"t_rule_n.mp3",
+0.04,
+0.878,
+2.36
+],
+"t:look_n": [
+"t_look_n.mp3",
+0.0,
+0.718,
+1.224
+],
+"t:allout_n": [
+"t_allout_n.mp3",
+0.02,
+0.947,
+2.692
+],
+"t:rule_c": [
+"t_rule_c.mp3",
+0.02,
+0.853,
+2.236
+],
+"t:look_c": [
+"t_look_c.mp3",
+0.0,
+0.898,
+1.2
+],
+"t:allout_c": [
+"t_allout_c.mp3",
+0.01,
+0.957,
+2.678
+],
+"t:rule_f": [
+"t_rule_f.mp3",
+0.04,
+0.925,
+2.264
+],
+"t:look_f": [
+"t_look_f.mp3",
+0.0,
+0.808,
+1.176
+],
+"t:allout_f": [
+"t_allout_f.mp3",
+0.01,
+0.923,
+2.606
+],
+"t:rule_d": [
+"t_rule_d.mp3",
+0.04,
+0.842,
+2.168
+],
+"t:look_d": [
+"t_look_d.mp3",
+0.0,
+0.845,
+1.056
+],
+"t:allout_d": [
+"t_allout_d.mp3",
+0.01,
+0.832,
+2.414
+],
+"t:rule_v": [
+"t_rule_v.mp3",
+0.0,
+0.917,
+1.896
+],
+"t:look_v": [
+"t_look_v.mp3",
+0.0,
+0.831,
+1.32
+],
+"t:allout_v": [
+"t_allout_v.mp3",
+0.01,
+0.958,
+2.102
+],
+"t:nothave": [
+"t_nothave.mp3",
+0.0,
+0.839,
+1.584
+],
 "k:hello": [
 "k_hello.mp3",
 0.0,
@@ -687,8 +1389,8 @@
 "k:uhoh": [
 "k_uhoh.mp3",
 0.0,
-1.987,
-1.872
+1.555,
+0.576
 ],
 "k:startswith": [
 "k_startswith.mp3",
@@ -756,6 +1458,162 @@
 0.992,
 2.808
 ],
+"k:rule_s": [
+"k_rule_s.mp3",
+0.0,
+1.458,
+2.04
+],
+"k:look_s": [
+"k_look_s.mp3",
+0.0,
+1.172,
+1.32
+],
+"k:allout_s": [
+"k_allout_s.mp3",
+0.0,
+1.196,
+2.52
+],
+"k:rule_t": [
+"k_rule_t.mp3",
+0.0,
+1.354,
+2.232
+],
+"k:look_t": [
+"k_look_t.mp3",
+0.0,
+1.397,
+1.248
+],
+"k:allout_t": [
+"k_allout_t.mp3",
+0.0,
+1.632,
+2.952
+],
+"k:rule_p": [
+"k_rule_p.mp3",
+0.0,
+1.337,
+2.04
+],
+"k:look_p": [
+"k_look_p.mp3",
+0.0,
+1.36,
+1.176
+],
+"k:allout_p": [
+"k_allout_p.mp3",
+0.0,
+1.456,
+2.64
+],
+"k:rule_n": [
+"k_rule_n.mp3",
+0.0,
+1.252,
+2.136
+],
+"k:look_n": [
+"k_look_n.mp3",
+0.0,
+1.327,
+1.272
+],
+"k:allout_n": [
+"k_allout_n.mp3",
+0.0,
+1.826,
+2.76
+],
+"k:rule_c": [
+"k_rule_c.mp3",
+0.0,
+1.447,
+1.968
+],
+"k:look_c": [
+"k_look_c.mp3",
+0.0,
+1.444,
+1.248
+],
+"k:allout_c": [
+"k_allout_c.mp3",
+0.0,
+1.497,
+3.288
+],
+"k:rule_f": [
+"k_rule_f.mp3",
+0.0,
+1.429,
+2.232
+],
+"k:look_f": [
+"k_look_f.mp3",
+0.0,
+1.618,
+1.8
+],
+"k:allout_f": [
+"k_allout_f.mp3",
+0.0,
+1.311,
+2.712
+],
+"k:rule_d": [
+"k_rule_d.mp3",
+0.0,
+1.543,
+2.256
+],
+"k:look_d": [
+"k_look_d.mp3",
+0.0,
+1.584,
+1.536
+],
+"k:allout_d": [
+"k_allout_d.mp3",
+0.0,
+1.61,
+2.616
+],
+"k:rule_v": [
+"k_rule_v.mp3",
+0.0,
+1.195,
+2.568
+],
+"k:look_v": [
+"k_look_v.mp3",
+0.0,
+1.438,
+1.488
+],
+"k:allout_v": [
+"k_allout_v.mp3",
+0.0,
+1.412,
+1.896
+],
+"k:nothave": [
+"k_nothave.mp3",
+0.0,
+1.515,
+1.824
+],
+"s:a": [
+"s_a.mp3",
+0.48,
+0.623,
+0.72
+],
 "s:b": [
 "s_b.mp3",
 0.43,
@@ -764,15 +1622,15 @@
 ],
 "s:c": [
 "s_c.mp3",
-0.42,
-0.546,
-0.52
+0.47,
+0.545,
+0.514
 ],
 "s:d": [
 "s_d.mp3",
-0.41,
-0.48,
-0.661
+0.46,
+0.513,
+0.668
 ],
 "s:e": [
 "s_e.mp3",
@@ -782,9 +1640,9 @@
 ],
 "s:f": [
 "s_f.mp3",
-0.44,
-0.812,
-0.84
+0.49,
+0.849,
+0.854
 ],
 "s:g": [
 "s_g.mp3",
@@ -797,6 +1655,18 @@
 0.43,
 0.775,
 0.772
+],
+"s:i": [
+"s_i.mp3",
+0.48,
+0.401,
+0.648
+],
+"s:j": [
+"s_j.mp3",
+0.42,
+0.809,
+0.703
 ],
 "s:k": [
 "s_k.mp3",
@@ -816,11 +1686,17 @@
 0.513,
 1.138
 ],
+"s:n": [
+"s_n.mp3",
+0.48,
+0.499,
+1.296
+],
 "s:p": [
 "s_p.mp3",
-0.37,
-0.286,
-0.518
+0.47,
+0.92,
+0.562
 ],
 "s:r": [
 "s_r.mp3",
@@ -830,21 +1706,27 @@
 ],
 "s:s": [
 "s_s.mp3",
-0.37,
-0.261,
-1.041
+0.47,
+0.526,
+1.282
 ],
 "s:t": [
 "s_t.mp3",
-0.38,
-0.23,
-0.508
+0.47,
+0.567,
+0.49
 ],
 "s:v": [
 "s_v.mp3",
 0.42,
 0.799,
 1.226
+],
+"s:w": [
+"s_w.mp3",
+0.44,
+0.553,
+0.657
 ]
 },
 "lines": {
@@ -887,7 +1769,32 @@
 "playagain": "Let's play again!",
 "strike2": "Careful! One more wrong block, and the tower falls!",
 "strike3": "Oh no! Three wrong blocks. The tower is falling!",
-"jump": "Want to skip? Tap the jump button!"
+"jump": "Want to skip? Tap the jump button!",
+"rule_s": "Find a block that starts with s!",
+"look_s": "Look for s!",
+"allout_s": "Wow! All the s blocks are out!",
+"rule_t": "Find a block that starts with t!",
+"look_t": "Look for t!",
+"allout_t": "Wow! All the t blocks are out!",
+"rule_p": "Find a block that starts with p!",
+"look_p": "Look for p!",
+"allout_p": "Wow! All the p blocks are out!",
+"rule_n": "Find a block that starts with n!",
+"look_n": "Look for n!",
+"allout_n": "Wow! All the n blocks are out!",
+"rule_c": "Find a block that starts with c!",
+"look_c": "Look for c!",
+"allout_c": "Wow! All the c blocks are out!",
+"rule_f": "Find a block that starts with f!",
+"look_f": "Look for f!",
+"allout_f": "Wow! All the f blocks are out!",
+"rule_d": "Find a block that starts with d!",
+"look_d": "Look for d!",
+"allout_d": "Wow! All the d blocks are out!",
+"rule_v": "Find a block with this sound!",
+"look_v": "Look for this sound!",
+"allout_v": "Wow! You found them all!",
+"nothave": "It doesn't have this sound."
 },
 "lines_ko": {
 "hello": "안녕, 친구들! 매직 블록에 온 걸 환영해!",
@@ -929,7 +1836,32 @@
 "playagain": "한 번 더 해 볼까?",
 "strike2": "조심해! 한 번만 더 틀리면 탑이 무너져!",
 "strike3": "이런! 세 번 틀렸어. 탑이 무너진다!",
-"jump": "어려우면 점프 버튼을 눌러서 넘어가도 돼!"
+"jump": "어려우면 점프 버튼을 눌러서 넘어가도 돼!",
+"rule_s": "s로 시작하는 블록을 찾아봐!",
+"look_s": "s를 찾아봐!",
+"allout_s": "와! s 블록을 모두 뺐어!",
+"rule_t": "t로 시작하는 블록을 찾아봐!",
+"look_t": "t를 찾아봐!",
+"allout_t": "와! t 블록을 모두 뺐어!",
+"rule_p": "p로 시작하는 블록을 찾아봐!",
+"look_p": "p를 찾아봐!",
+"allout_p": "와! p 블록을 모두 뺐어!",
+"rule_n": "n으로 시작하는 블록을 찾아봐!",
+"look_n": "n을 찾아봐!",
+"allout_n": "와! n 블록을 모두 뺐어!",
+"rule_c": "c로 시작하는 블록을 찾아봐!",
+"look_c": "c를 찾아봐!",
+"allout_c": "와! c 블록을 모두 뺐어!",
+"rule_f": "f로 시작하는 블록을 찾아봐!",
+"look_f": "f 글자를 찾아봐!",
+"allout_f": "와! f 블록을 모두 뺐어!",
+"rule_d": "d 글자로 시작하는 블록을 찾아봐!",
+"look_d": "d 글자를 찾아봐!",
+"allout_d": "와! 블록을 모두 뺐어!",
+"rule_v": "이 소리가 들어 있는 블록을 찾아 볼까?",
+"look_v": "이 소리를 찾아봐!",
+"allout_v": "와! 모두 찾았어!",
+"nothave": "이 소리가 안 들어 있어."
 },
 "pack": {
 "tb_id": "FP.K.U1L1",
@@ -961,10 +1893,218 @@
 "fox",
 "gift",
 "kite",
-"ten"
+"ten",
+"feet"
 ],
 "sounds": [
 "m"
 ]
+},
+"packs": [
+{
+"tb_id": "FP.K.U1L1",
+"resource_version": "7d84ed9274adfdba57845017f7d6dca290f3ed8dac92aa4b9ae97d7a096a2df2",
+"words": [
+"mail",
+"man",
+"map",
+"mask",
+"mat",
+"match",
+"meat",
+"mice",
+"milk",
+"mirror",
+"mitt",
+"monkey",
+"moon",
+"mop",
+"mouse",
+"mouth",
+"mug",
+"mushroom",
+"lid",
+"egg",
+"doll",
+"heart",
+"gate",
+"fox",
+"gift",
+"kite",
+"ten",
+"feet"
+],
+"sound": "m"
+},
+{
+"tb_id": "FP.K.U1L2",
+"resource_version": "b38ba546a7f421e2710f468a8af5779957b6314b19dde8fd9b72641ec7a83bb4",
+"words": [
+"pan",
+"van",
+"fan",
+"cap",
+"cat",
+"hat",
+"bat",
+"hop",
+"sit",
+"ant",
+"apple",
+"ax",
+"bag",
+"cab",
+"can",
+"jam",
+"bed",
+"bite",
+"log",
+"nose",
+"pin",
+"pot",
+"run",
+"slide",
+"swing",
+"happy"
+],
+"sound": "a"
+},
+{
+"tb_id": "FP.K.U1L3",
+"resource_version": "61ba1771d14d4777afe4139d6552d6d2ed2370b4e5ed8af816f1638d9bcea792",
+"words": [
+"spoon",
+"sun",
+"saw",
+"seal",
+"see",
+"sink",
+"sip",
+"soap",
+"sock",
+"soup",
+"ball",
+"bone",
+"fish"
+],
+"sound": "s"
+},
+{
+"tb_id": "FP.K.U1L4",
+"resource_version": "f9205197a248310c305ad5cd8ef595014bd08c75d4b4d66db7852cd86ac04949",
+"words": [
+"tail",
+"turkey",
+"clock",
+"rock",
+"table",
+"tent",
+"tie",
+"tiger",
+"toast",
+"toe",
+"toy",
+"tub",
+"turtle",
+"six",
+"sat"
+],
+"sound": "t"
+},
+{
+"tb_id": "FP.K.U1L5",
+"resource_version": "4401afe2d75933fe5bcb8dc48a37bc2dfd9052721cc0cb934403ed8d4cfd4627",
+"words": [
+"tap",
+"pop",
+"pie",
+"paint",
+"pat",
+"peach",
+"pencil",
+"bus"
+],
+"sound": "p"
+},
+{
+"tb_id": "FP.K.U2L1",
+"resource_version": "511b02e808d0a6d50d0bd83372e14dfc57ae1bef250f4ce865b31f5c1070f651",
+"words": [
+"nail",
+"nap",
+"nest",
+"net",
+"nut",
+"tan"
+],
+"sound": "n"
+},
+{
+"tb_id": "FP.K.U2L2",
+"resource_version": "d7373bce04ce329e94a302777ba001847fa8362a6221ec0db82b2fbfe1318899",
+"words": [
+"dog",
+"big",
+"fin",
+"hit",
+"ink",
+"lip",
+"tip",
+"tree",
+"lap",
+"inch",
+"flower"
+],
+"sound": "i"
+},
+{
+"tb_id": "FP.K.U2L3",
+"resource_version": "4802e806e7c1c63a8020f12a514a9b0ea6474db4a9ee7d4b3a60f0d4dbbcffd1",
+"words": [
+"cup",
+"cut",
+"top",
+"cake",
+"car",
+"comb",
+"cook",
+"cow",
+"brown",
+"gray",
+"nine",
+"seed"
+],
+"sound": "c"
+},
+{
+"tb_id": "FP.K.U2L4",
+"resource_version": "f2d77f9ffdc4abf4d0e5474c39c53380706c5ea9081b20d069ae72a60e285dbe",
+"words": [
+"fat",
+"feather",
+"fit",
+"foot",
+"fork",
+"boot",
+"elephant",
+"tooth"
+],
+"sound": "f"
+},
+{
+"tb_id": "FP.K.U2L5",
+"resource_version": "e09dfad6bfab44bbd162656d85cb4970d87a963c4d9974de6481169b0a622412",
+"words": [
+"dip",
+"wet",
+"dad",
+"desk",
+"dig",
+"door",
+"dry",
+"duck"
+],
+"sound": "d"
 }
+]
 }

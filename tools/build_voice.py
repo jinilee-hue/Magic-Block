@@ -166,13 +166,49 @@ TUTOR_KO = {
     'strike3': '이런! 세 번 틀렸어. 탑이 무너진다!',
     'jump': '어려우면 점프 버튼을 눌러서 넘어가도 돼!',
 }
+# Lessons 2-10 (user 2026-12-08: "lesson10까지는 이어서 할수 있게"): the lines that name Lesson 1's m — rule, look, allout —
+# once per consonant lesson's letter, and for the two short-vowel lessons (a, i) lines about "this sound": their words have
+# the vowel inside (cat, fin), so "starts with" would be wrong there. game.ts lessonLines() picks them and plays the
+# lesson's letter sound after each; 'nothave' is the short-vowel lessons' wrong-block reason ("Uh-oh! bed — It doesn't
+# have this sound: /a/"), where the others say "It starts with /x/". Korean: the letter's name is read (에스로 …).
+LESSON_LETTERS = {  # letter: (Korean name, 으로/로, 을/를)
+    's': ('에스', '로', '를'), 't': ('티', '로', '를'), 'p': ('피', '로', '를'), 'n': ('엔', '으로', '을'),
+    'c': ('씨', '로', '를'), 'f': ('에프', '로', '를'), 'd': ('디', '로', '를'),
+}
+for x, (name, ro, reul) in LESSON_LETTERS.items():
+    TUTOR[f'rule_{x}'] = f'Find a block that starts with {x}!'
+    TUTOR[f'look_{x}'] = f'Look for {x}!'
+    TUTOR[f'allout_{x}'] = f'Wow! All the {x} blocks are out!'
+    TUTOR_KO[f'rule_{x}'] = (f'{x}{ro} 시작하는 블록을 찾아봐!', f'{name}{ro} 시작하는 블록을 찾아봐!')
+    TUTOR_KO[f'look_{x}'] = (f'{x}{reul} 찾아봐!', f'{name}{reul} 찾아봐!')
+    TUTOR_KO[f'allout_{x}'] = (f'와! {x} 블록을 모두 뺐어!', f'와! {name} 블록을 모두 뺐어!')
+# whisper (small and medium) hears a lone 디 before 로/를 as 뒤 and 에프를 as 애플을: with 글자 ("the letter") after the
+# name the takes are heard as the letter (D 글자로 …, F 글자를 …); d's all-out line names no letter
+TUTOR_KO['rule_d'] = ('d 글자로 시작하는 블록을 찾아봐!', '디 글자로 시작하는 블록을 찾아봐!')
+TUTOR_KO['look_d'] = ('d 글자를 찾아봐!', '디 글자를 찾아봐!')
+TUTOR_KO['allout_d'] = '와! 블록을 모두 뺐어!'
+TUTOR_KO['look_f'] = ('f 글자를 찾아봐!', '에프 글자를 찾아봐!')
+TUTOR.update({
+    'rule_v': 'Find a block with this sound!',
+    'look_v': 'Look for this sound!',
+    'allout_v': 'Wow! You found them all!',
+    'nothave': "It doesn't have this sound.",
+})
+TUTOR_KO.update({
+    'rule_v': '이 소리가 들어 있는 블록을 찾아 볼까?',
+    'look_v': '이 소리를 찾아봐!',
+    'allout_v': '와! 모두 찾았어!',
+    'nothave': '이 소리가 안 들어 있어.',
+})
 assert set(TUTOR_KO) == set(TUTOR), f'Korean lines missing/extra: {set(TUTOR) ^ set(TUTOR_KO)}'
 ko_say = lambda v: v[1] if isinstance(v, tuple) else v
 ko_show = lambda v: v[0] if isinstance(v, tuple) else v
 
-WORDS = json.loads((ROOT / 'src/data/words.json').read_text())['words']
-words = [w['w'] for w in WORDS]
-letters = sorted({w[0] for w in words})
+WD = json.loads((ROOT / 'src/data/words.json').read_text())
+# every lesson's block words (Lesson 1 = `words`, Lessons 2-10 in `lessons`) and the lessons' sounds
+WORDS = WD['words'] + [w for L in WD.get('lessons', []) for w in L.get('words', [])]
+words = list(dict.fromkeys(w['w'] for w in WORDS))
+letters = sorted({w[0] for w in words} | {L['sound'] for L in WD.get('lessons', [])})
 fname = lambda s: re.sub(r'[^a-z0-9]+', '_', s.lower()).strip('_')
 tag = lambda *p: hashlib.md5('|'.join(p).encode()).hexdigest()[:8]
 
@@ -334,12 +370,12 @@ if ENGINE == 'phonics-api':
     import tts_voice  # noqa: E402
     import tutor_takes  # noqa: E402  — every take read back (whisper small), retaken with another wording until heard right
     # the words the lesson pack has get its recordings below (pack_voice): no TTS take needed for them
-    import lessonpack  # noqa: E402
-    PACKED = set(lessonpack.load(lessonpack.pack_dir('FP.K.U1L1'))['words'])
-    jobs = [(key, text, 'ko' if key[0] == 'k' else 'en') for key, text in JOBS if not (key[0] == 'w' and text in PACKED)]
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import pack_voice  # noqa: E402  — the ten lesson packs' recordings (Lessons 1-10)
+    PACK_SRC = pack_voice.sources()[0]
+    jobs = [(key, text, 'ko' if key[0] == 'k' else 'en') for key, text in JOBS if not (key[0] == 'w' and text in PACK_SRC)]
+    # (the pack words get no TTS take, not even a placeholder: their clips are cut from the recordings in the loop below)
     chosen, never = tutor_takes.best(jobs)
-    for key, text in JOBS:                 # pack words: a placeholder take, replaced by pack_voice at the end
-        chosen.setdefault(key, tts_voice.tutor(f'{text.capitalize()}.', 'en'))
     if never:
         print('never heard right (kept take 1 — check by ear):', never)
 elif ENGINE == 'edge':
@@ -411,11 +447,26 @@ def place(key, raw, dst, target_db=-17, floor_db=-50):
     manifest[key] = [dst.name, *trim(raw, dst, target_db, floor_db)]
 
 
+# a take whose tail the voice spoiled: only its first N s are used (2026-12-02: SunHi HD adds a stray falling "으" ~1.2 s
+# after a lone "앗!" — heard as "일" in Croco's bite; the spellings without it, "앗." / "앗~", lose the surprised pitch).
+# The read-back still lists k:uhoh as never heard right: it judges the whole take.
+CUT = {'k:uhoh': 0.6}
+PACK_SRC = globals().get('PACK_SRC', {})
 for key, _ in JOBS:
-    if key in chosen:
-        place(key, chosen[key], OUT / f'{key[0]}_{fname(key[2:])}.mp3')
+    if key not in chosen and key[0] == 'w' and key[2:] in PACK_SRC:
+        # a lesson pack's recording (pack_voice.apply below cuts it again, the same way): here only to keep the clip order
+        dst = OUT / f'w_{fname(key[2:])}.mp3'
+        manifest[key] = [dst.name, *pack_voice.trim(PACK_SRC[key[2:]][1], dst)]
+    elif key in chosen:
+        raw = chosen[key]
+        if key in CUT:
+            short = CACHE / f'cut_{key[0]}_{fname(key[2:])}.mp3'
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-t', str(CUT[key]), str(short)], check=True)
+            raw = short
+        place(key, raw, OUT / f'{key[0]}_{fname(key[2:])}.mp3')
 
-# official letter sounds (FPR K) — the clips carry ~0.5 s of silence before the sound; trim + level them too
+# official letter sounds (FPR K) — the clips carry ~0.5 s of silence before the sound; trim + level them too (the ten
+# lessons' own sounds are then replaced by their packs' recordings: pack_voice below)
 fpr = json.loads((PI / 'fpr/manifest.json').read_text())['clips']
 for L in sorted(set(letters) | {'m'}):
     src = PI / fpr[f'sound:{L}']
@@ -432,7 +483,7 @@ d = sorted((v[3], k) for k, v in manifest.items())
 size = sum((OUT / v[0]).stat().st_size for v in manifest.values())
 print(f'{len(manifest)} clips · {size / 1024:.0f} KB · shortest {d[:3]} · longest {d[-3:]}')
 
-# the lesson pack's word clips and /m/ over the TTS ones (phonics-kit rule)
+# the lesson packs' word clips and letter sounds over the TTS / Phonics Island ones (phonics-kit rule)
 sys.path.insert(0, str(ROOT / 'tools'))
 import pack_voice  # noqa: E402
 

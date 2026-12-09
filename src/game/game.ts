@@ -5,6 +5,8 @@
 // Three wrong blocks in a game (✕ marks on the player's card; two at level 6) and the tower falls on that player: the
 // friend wins (user: "플레이어가 3번 잘못 눌렀을경우는 탑이 무너지게 해줘" — counted per player over the whole game, Jenga rule).
 // The level (levels.ts) sets the tower: its height, what the block ends show, rhyme traps, the ✕ allowed.
+// The lesson (levels.ts, 1-10) sets the words: its sound's words are the blocks to pull (the `m` blocks — named after
+// Lesson 1's /m/), and the fox's lines that name the sound follow it (lessonLines).
 // The read turn follows the phonics-kit rules of 2026-11-22 (README "설명 SKIP · 말하기 차례"): SKIP on the how-to, a jump
 // button in every say turn, and the block only for a reading that was judged right — nobody gets it otherwise.
 import { holdMusic, preload, sfx } from '../core/audio';
@@ -24,7 +26,7 @@ import { Cheer } from './cheer';
 import { Praise } from './praise';
 import { collapse } from './collapse';
 import type { Stage } from './stage';
-import { LEVELS, loadLevel, mFor, nextLevel, verdict, type Level } from './levels';
+import { LEVELS, loadLevel, mFor, nextLevel, verdict, type Level, type LevelState } from './levels';
 import { LAYERS, LAYERS_Q, M_PER_GAME, TITLE_LAYERS, rhymes, type Block, type Tower, type WordInfo } from './tower';
 
 type Heard = string | null | 'nomic' | 'cant';
@@ -43,8 +45,22 @@ const MAX_MISSES = 2;
 /** how long the mic waits for a voice: the first try, and after the fox read the word again (silence: ~20 s in all
  *  with the lines, then the turn goes on without the block) */
 const WAIT_MS = [7000, 8000];
-/** the m-words still to come on this device: each game takes the next 11-17 (levels.ts mFor) of the lesson pack's 18 m-words */
-const DECK_KEY = 'pj.mdeck.v1';
+/** the m-words still to come on this device: each game takes the next 11-17 (levels.ts mFor) of the lesson pack's 18 m-words;
+ *  Lessons 2-10 keep their own deck (their sound's words) */
+const deckKey = (lesson: number) => (lesson === 1 ? 'pj.mdeck.v1' : `pj.mdeck.v1.L${lesson}`);
+
+/** an FPR K lesson (words.json `lessons`; Lesson 1 = the /m/ blocks): its sound, the letters shown with it ('Mm', 'Aa'),
+ *  consonant or short vowel, and its block words (m = has the sound) */
+export interface Lesson { n: number; tb_id: string; sound: string; label: string; letters: string; kind: 'consonant' | 'vowel'; words: WordInfo[] }
+/** the tutor lines that name the lesson's sound (tools/build_voice.py): Lesson 1 keeps its /m/ lines, a consonant lesson
+ *  has its letter's own ("Find a block that starts with s!"), a short-vowel lesson the "this sound" lines — the target
+ *  words have the vowel inside too (cat, fin), so "starts with" would be wrong there. Each is followed by the sound. */
+export function lessonLines(L: Lesson) {
+  const k = L.n === 1 ? '' : L.kind === 'vowel' ? '_v' : `_${L.sound}`;
+  return { rule: `t:rule${k}`, look: `t:look${k}`, allout: `t:allout${k}`, sound: `s:${L.sound}`, vowel: L.kind === 'vowel' };
+}
+/** the result book's LEVEL UP!: the next game's step, or a new lesson */
+export interface LevelUp { lesson: number; level: number; letters: string; newLesson: boolean }
 /** m-words that have a picture card (public/cards/<word>.webp, from tools/import_cards.py) */
 const CARDS = new Set(cardList as string[]);
 const cardUrl = (w: string) => CARDS.has(w) ? new URL(`./cards/${w}.webp`, location.href).href : null;
@@ -89,9 +105,13 @@ export class Game {
   /** the level the next START plays (one for the device, levels.ts; ?level=N sets it for a test) and the poor games in a
    *  row before it */
   lv = loadLevel();
-  /** the level of the game being played */
+  /** the level of the game being played (its step and its lesson) */
   private playing: Level = LEVELS[0];
   private playingN = 1;
+  private playingL = 1;
+  /** the lesson whose words are in the tower now, and its words */
+  private L: Lesson;
+  private words: WordInfo[];
   lastHeard: string | null = null;
   private session = 0;
   private idleAt = 0;
@@ -117,7 +137,8 @@ export class Game {
   private cheer: Cheer;
 
   constructor(private stage: Stage, private tower: Tower, private hud: Hud, private fox: Fox, private confetti: Confetti,
-    private words: WordInfo[], private seed?: number) {
+    private lessons: Lesson[], private seed?: number) {
+    this.L = lessons[0]; this.words = this.L.words;
     stage.onTap = (e) => { this.idleAt = performance.now(); if (this.state === 'choose') { const b = tower.pick(e.ndc); if (b) void this.choose(b); } };
     stage.onHover = (e) => tower.hover(this.state === 'choose' && e ? tower.pick(e.ndc) : null);
     stage.onUserTurn = () => { hud.swipe(false); this.idleAt = performance.now(); };
@@ -157,13 +178,25 @@ export class Game {
 
   private closeMic() { this.mic?.close(); this.mic = null; }
 
+  /** the words of lesson n (1-10) for the next tower */
+  private useLesson(n: number) {
+    this.L = this.lessons[n - 1] ?? this.lessons[0];
+    this.words = this.L.words;
+  }
+  /** the lesson on screen (the tower's words): its number, letters, sound */
+  get lesson() { return this.L; }
+
   /** The words for one tower: nM m-words, the next ones from the deck (take = the game starts and uses them up;
    *  otherwise a preview, e.g. the title tower), and the rest of the layers × 3 blocks from the other words —
-   *  (the other words have no m anywhere since 2026-11-22, so `trap` below is empty; kept for a word list that has one).
-   *  rhyme: the other words that rhyme with these m-words first (pan/man, cap/map … — levels 4-6) */
+   *  (the other words have no lesson letter anywhere since 2026-11-22, so `trap` below is empty; kept for a word list that
+   *  has one). rhyme: the other words that rhyme with these m-words first (pan/man, cap/map … — levels 4-6).
+   *  A lesson with fewer sound words than the level asks for (Lesson 6 has 6, Lesson 5 has 7) brings each of them twice
+   *  at most: nM is capped at twice their number and the second blocks repeat words of this tower. */
   pickWords(r: () => number, take: boolean, nM = M_PER_GAME, layers = LAYERS, rhyme = false): WordInfo[] {
     const ms = this.words.filter((w) => w.m), byW = new Map(ms.map((w) => [w.w, w]));
+    nM = Math.min(nM, ms.length * 2);
     const n = Math.min(nM, ms.length);
+    const DECK_KEY = deckKey(this.L.n);
     let deck: string[] = [];
     try { deck = (JSON.parse(localStorage.getItem(DECK_KEY) ?? '[]') as string[]).filter((w) => byW.has(w)); } catch { deck = []; }
     const pick = this.forceM.filter((w, i, a) => byW.has(w) && a.indexOf(w) === i).slice(0, n);
@@ -178,19 +211,23 @@ export class Game {
     }
     const left = deck.filter((w) => !pick.includes(w));
     try { localStorage.setItem(DECK_KEY, JSON.stringify(take ? left : [...pick.filter((w) => !this.forceM.includes(w)), ...left])); } catch { /* private mode */ }
+    // the second blocks of a short word list: words of this tower again
+    const again = shuffle([...pick], r).slice(0, nM - n);
     const others = this.words.filter((w) => !w.m);
-    const trap = others.filter((w) => w.w.includes('m'));
+    const trap = others.filter((w) => w.w.includes(this.L.sound));
     let pool = shuffle(others.filter((w) => !trap.includes(w)), r);
     if (rhyme) {
       const mine = pick.map((w) => byW.get(w)!), rh = (o: WordInfo) => mine.some((m) => rhymes(o, m));
       pool = [...pool.filter(rh), ...pool.filter((o) => !rh(o))];
     }
-    const fill = pool.slice(0, layers * 3 - n - trap.length);
-    return [...pick.map((w) => byW.get(w)!), ...trap, ...fill];
+    const fill = pool.slice(0, layers * 3 - nM - trap.length);
+    return [...pick.map((w) => byW.get(w)!), ...again.map((w) => byW.get(w)!), ...trap, ...fill];
   }
 
   buildTower(take = false) {
     const r = rng(this.seed ?? ((Math.random() * 1e9) | 0));
+    // a game: the lesson being played; the title: the lesson the next START plays
+    this.useLesson(take ? this.playingL : this.lv.lesson);
     // a game: its level's tower (?layers= overrides the height); the title: the 10-layer words, the big first letters
     const lv = this.playing, layers = LAYERS_Q || lv.layers;
     this.tower.ends = take ? lv.ends : 'big';
@@ -227,15 +264,17 @@ export class Game {
     this.players = [{ got: [], strikes: 0, lost: 0 }, { got: [], strikes: 0, lost: 0 }]; this.turn = 0; this.greatIdx = 0;
     this.praise.reset();
     this.jumpTold = false; this.unread = 0; this.startedAt = performance.now();
-    this.playingN = this.lv.level; this.playing = LEVELS[this.playingN - 1];
-    this.hud.reset(); this.hud.setLevel(this.playingN, this.playing.strikes);
+    this.playingN = this.lv.level; this.playing = LEVELS[this.playingN - 1]; this.playingL = this.lv.lesson;
+    this.useLesson(this.playingL);
+    const ln = lessonLines(this.L);
+    this.hud.reset(); this.hud.setLevel(this.playingN, this.playing.strikes, this.L);
     this.hud.setAnimals(this.animals); this.hud.setTurn(0, false); this.hud.screen('game');
     this.buildTower(true);
     void this.tower.dropIn(() => sfx('tick'));
     this.stage.home();
     this.state = 'intro'; this.hud.busy(true);
     this.log('start');
-    void preload(['t:welcome', 't:howto1', 't:rule', 's:m', 't:howto2', 't:howto3', 't:howto4', 't:rotate', 't:turn1', 't:turn2', 't:perfect', 't:sayit', ...GREAT, 't:again', 't:louder', 't:goodtry', 't:jump', 't:uhoh', 't:startswith', 't:strike2', 't:strike3']);
+    void preload(['t:welcome', 't:howto1', ln.rule, ln.sound, ln.look, ...(ln.vowel ? ['t:nothave'] : []), 't:howto2', 't:howto3', 't:howto4', 't:rotate', 't:turn1', 't:turn2', 't:perfect', 't:sayit', ...GREAT, 't:again', 't:louder', 't:goodtry', 't:jump', 't:uhoh', 't:startswith', 't:strike2', 't:strike3']);
     // the first game gets the whole how-to (user: "게임소개 tts"), later games just the reminder. SKIP (bottom centre)
     // stops the voice at once and the first turn starts (phonics-kit rule 2026-11-22)
     const first = this.firstGame;
@@ -248,7 +287,7 @@ export class Game {
     await line(first ? ['t:welcome', 0.35, 't:howto1'] : ['t:welcome']);
     if (more()) {
       this.fox.speakAs('point');
-      await line(['t:rule', 0.3, 's:m', 0.2, 's:m']);
+      await line([ln.rule, 0.3, ln.sound, 0.2, ln.sound]);
     }
     if (more() && first) {
       this.fox.speakAs('talk');
@@ -583,7 +622,7 @@ export class Game {
     this.fox.speakAs('talk');
     const anim = this.tower.stuck(b);
     const box = this.tower.layerScreenBox(b.layer);
-    this.hud.letterPop(box.x0, box.y, b.word.w, b.color);
+    this.hud.letterPop(box.x0, box.y, b.word.w, b.color, b.word.mark ?? 0);
     // one more ✕ on this player's card
     const p = this.turn, me = this.players[p];
     me.strikes++;
@@ -595,7 +634,11 @@ export class Game {
     this.log(`strike ${me.strikes} P${p + 1}${lost ? ` · lost ${lost.word.w} → ${me.got.length}` : ''}`);
     setTimeout(() => { if (this.alive(s)) { sfx('wrong'); this.hud.setStrikes(p, me.strikes, true); if (lost) this.hud.lose(p, me.got); } }, 350);
     await wait(200);
-    await say(['t:uhoh', 0.2, `w:${b.word.w}`, 0.35, 't:startswith', 0.12, `s:${b.word.first}`, 0.3, `s:${b.word.first}`]);
+    // "Uh-oh! pan — It starts with /p/ /p/"; in a short-vowel lesson "Uh-oh! bed — It doesn't have this sound: /a/ /a/"
+    // (the first sound doesn't decide there: bag and bed both start with /b/)
+    const ln = lessonLines(this.L);
+    const why = ln.vowel ? ['t:nothave', 0.12, ln.sound, 0.3, ln.sound] : ['t:startswith', 0.12, `s:${b.word.first}`, 0.3, `s:${b.word.first}`];
+    await say(['t:uhoh', 0.2, `w:${b.word.w}`, 0.35, ...why]);
     await anim;
     if (!this.alive(s)) return;
     if (me.strikes >= this.playing.strikes) { await this.topple(s); return; }
@@ -633,7 +676,7 @@ export class Game {
     this.stage.controls = false;
     this.log('all m out');
     this.fox.speakAs('cheer'); this.fox.gesture('cheer', 2400);
-    await say(['t:allout']);
+    await say([lessonLines(this.L).allout]);
     if (!this.alive(s)) return;
     this.fox.speakAs('point');
     await say(['t:watch']);
@@ -670,15 +713,19 @@ export class Game {
     await say([winner === 0 ? 't:win1' : winner === 1 ? 't:win2' : 't:tie']);
   }
 
-  /** the next game's level (levels.ts): up after a game played well (the tower stood, ≥ 70 % of the pulled m-blocks read
-   *  right), down after two poor ones in a row (it fell, or < 40 %). Returns the new level when it went up, else 0 */
-  private levelUp(toppled: boolean) {
+  /** the next game's lesson and step (levels.ts): up after a game played well (the tower stood, ≥ 70 % of the pulled
+   *  m-blocks read right) — after a lesson's last step on to the next lesson —, down a step after two poor ones in a row
+   *  (it fell, or < 40 %). Returns what went up (the result book's LEVEL UP!), else null */
+  private levelUp(toppled: boolean): LevelUp | null {
     const [p1, p2] = this.players;
     const read = p1.got.length + p2.got.length + p1.lost + p2.lost;
-    const v = verdict(toppled, read, read + this.unread), was = this.lv.level;
+    const v = verdict(toppled, read, read + this.unread), was: LevelState = this.lv;
     this.lv = nextLevel(this.lv, v);
-    this.log(`level ${this.playingN} ${v} (${read}/${read + this.unread} read) → ${this.lv.level}`);
-    return this.lv.level > was ? this.lv.level : 0;
+    this.log(`lesson ${this.playingL} level ${this.playingN} ${v} (${read}/${read + this.unread} read) → lesson ${this.lv.lesson} level ${this.lv.level}`);
+    const newLesson = this.lv.lesson > was.lesson;
+    if (!newLesson && this.lv.level <= was.level) return null;
+    const L = this.lessons[this.lv.lesson - 1] ?? this.L;
+    return { lesson: this.lv.lesson, level: this.lv.level, letters: L.letters, newLesson };
   }
 
   /** the game's line in the shared progress record of the phonics games (phonics-kit phonics-progress.js, key
@@ -695,7 +742,8 @@ export class Game {
         stars1: starsFor(p1.got.length), stars2: starsFor(p2.got.length),   // the result book's stars (0-3)
         winner: winner + 1,                          // 1 | 2, 0 = a tie
         toppled,
-        level: this.playingN,                        // the level this game was played at
+        level: this.playingN,                        // the level (step) this game was played at
+        lesson: this.playingL,                       // … in this FPR K lesson (1-10)
         time: Math.round((performance.now() - this.startedAt) / 100) / 10,
       }, { lower: ['unread', 'lost'], higher: ['stars1', 'stars2'] });
     } catch (e) { console.warn('progress', e); }
@@ -715,7 +763,8 @@ export class Game {
     const { w, h } = this.stage.size;
     ms.sort((a, b) => { const pa = this.stage.project(a.mesh.getWorldPosition(a.mesh.position.clone())), pb = this.stage.project(b.mesh.getWorldPosition(b.mesh.position.clone())); return Math.hypot(pa.x - w / 2, pa.y - h / 2) - Math.hypot(pb.x - w / 2, pb.y - h / 2); });
     this.fox.speakAs('point');
-    void say(['t:look', 0.2, 's:m']);
+    const ln = lessonLines(this.L);
+    void say([ln.look, 0.2, ln.sound]);
     void this.tower.hint(ms[0]);
   }
 

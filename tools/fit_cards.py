@@ -63,9 +63,11 @@ def shown(im: Image.Image):
     return (x1 - x0) * k, (y1 - y0) * k
 
 
-def fit_all():
+def fit_all(only=None):
     rows = []
     for dst in sorted(OUT.glob('*.webp')):
+        if only is not None and dst.stem not in only:
+            continue
         src = source(dst.stem)
         if src.exists():
             im = Image.open(src)

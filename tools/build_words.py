@@ -16,6 +16,7 @@ Only words, Korean glosses and page numbers are written — no textbook sentence
 import json
 import os
 import pathlib
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = pathlib.Path(os.path.expanduser('~/dev/sadfpr-studio/data/b2_book_FPRK.json'))
@@ -107,15 +108,140 @@ assert len(M_WORDS) == 18 and len(set(M_WORDS)) == 18
 assert len(OTHER) == 26 and len(set(OTHER)) == 26 and not any('m' in w for w in OTHER)   # no m anywhere in the other words
 
 words = [entry(w, 'm') for w in M_WORDS] + [entry(w, 'other') for w in OTHER]
+for e in words:
+    print(f"{'M' if e['m'] else ' '} {e['w']:9s} {e['ko'][:12]:12s} L{e['lessons'][:4]} p{e['pages'][:4]}")
+print('m', sum(e['m'] for e in words), 'other', sum(not e['m'] for e in words))
+
+# ── Lessons 2-10 (user 2026-12-08: "파닉스 lesson별 게임들은 lesson10까지는 이어서 할수 있게 … 이미지 및 음가는 콘스텔라에서") ──
+# The words come from the Constella lesson packs through phonics-kit tools/lessons.py (the rule every lesson game shares):
+# targets = lessons.lesson(n)['targets'] — the lesson's sound words with the pack's picture AND official recording; the
+# block's `m` field means "has the lesson's sound" (the name stays from Lesson 1's /m/). Other words = the lesson pack's
+# own `others`, then more pictured + recorded words of the 10 packs (a tower needs up to 36 - 11 = 25 of them):
+# rhyme partners of the targets first (the rhyme traps of steps 4-6), then earlier lessons' words, then the rest.
+# Like Lesson 1 (user 2026-11-22: "나머지 단어들은 m 단어 섞지마") an other word has the lesson's letter NOWHERE (for c: no k
+# either), and its first sound is one the fox can name with a letter sound (no sh/ch/th/wh…, no soft c/g, a vowel only
+# when it is short) — the wrong-block line says "It starts with /x/".
+sys.path.insert(0, str(pathlib.Path.home() / 'Documents/Jini/2026/Phonics/phonics-kit/tools'))
+import lessons as LS  # noqa: E402
+
+N_OTHER = 26            # as many as Lesson 1 has
+# the read check's rivals (src/core/sttCheck.ts, apiCheck.ts): the same word with another first sound — or, in the
+# short-vowel lessons, with another vowel (bag → big, bug: the vowel is what those lessons teach; e is left out for short
+# a — Korean ㅐ/ㅔ are one sound for most children). Common words a child knows; [] where there is none.
+RIVALS_L = {
+    # L2 short a
+    'ant': [], 'apple': [], 'ax': ['ox'], 'bag': ['big', 'bug'], 'bat': ['bit', 'but'], 'cab': ['cub'], 'can': [],
+    'cap': ['cup', 'cop'], 'cat': ['cut', 'cot'], 'fan': ['fin', 'fun'], 'hat': ['hit', 'hot', 'hut'], 'jam': [],
+    'pan': ['pin', 'pun'], 'van': [],
+    # L3 s
+    'saw': ['paw', 'jaw', 'raw', 'law'], 'seal': ['meal', 'real', 'deal', 'heal'], 'see': ['bee', 'tea', 'knee', 'pea', 'tree'],
+    'sink': ['pink', 'link', 'wink', 'ink'], 'sip': ['dip', 'hip', 'lip', 'tip', 'zip', 'rip'], 'soap': ['hope', 'rope'],
+    'sock': ['rock', 'lock', 'clock', 'dock'], 'soup': ['hoop', 'loop'], 'spoon': ['moon', 'noon'], 'sun': ['run', 'fun', 'bun'],
+    # L4 t
+    'table': ['cable'], 'tail': ['mail', 'nail', 'sail', 'rail', 'pail'], 'ten': ['hen', 'pen', 'men', 'den'],
+    'tent': ['bent', 'rent', 'went', 'sent', 'dent'], 'tie': ['pie', 'lie', 'die'], 'tiger': [],
+    'toast': ['coast', 'roast', 'ghost', 'post'], 'toe': ['go', 'no', 'row', 'doe'], 'toy': ['boy', 'joy', 'soy'],
+    'tub': ['rub', 'cub', 'sub'], 'turkey': [], 'turtle': [],
+    # L5 p
+    'paint': ['faint', 'saint'], 'pat': ['bat', 'cat', 'fat', 'hat', 'mat', 'rat', 'sat'], 'peach': ['beach', 'reach', 'teach'],
+    'pencil': [], 'pie': ['tie', 'lie', 'die'], 'pop': ['top', 'hop', 'mop', 'cop', 'shop'], 'pot': ['hot', 'dot', 'not', 'lot', 'got'],
+    # L6 n
+    'nail': ['mail', 'tail', 'sail', 'rail', 'pail'], 'nap': ['map', 'cap', 'tap', 'lap', 'gap'],
+    'nest': ['best', 'rest', 'vest', 'west', 'test'], 'net': ['wet', 'pet', 'jet', 'get', 'let', 'set', 'met'],
+    'nose': ['rose', 'hose', 'toes', 'goes'], 'nut': ['cut', 'hut', 'but', 'shut'],
+    # L7 short i
+    'big': ['bag', 'bug', 'beg'], 'fin': ['fan', 'fun'], 'fish': [], 'hit': ['hat', 'hot', 'hut'], 'inch': [], 'ink': [],
+    'lip': ['lap'], 'pin': ['pan', 'pen'], 'sit': ['sat', 'set'], 'tip': ['tap', 'top'],
+    # L8 c
+    'cake': ['bake', 'lake', 'make', 'rake', 'take', 'wake', 'snake'], 'car': ['far', 'jar', 'star', 'bar'],
+    'comb': ['home', 'foam'], 'cook': ['book', 'look', 'hook', 'took'], 'cow': ['how', 'now', 'wow', 'bow'], 'cup': ['pup', 'up'],
+    'cut': ['nut', 'hut', 'but', 'shut'],
+    # L9 f
+    'fat': ['bat', 'cat', 'hat', 'mat', 'pat', 'rat', 'sat'], 'feather': ['weather', 'leather'],
+    'fit': ['bit', 'hit', 'kit', 'sit', 'pit'], 'foot': ['put'], 'fork': ['pork', 'cork'],
+    # L10 d
+    'dad': ['bad', 'sad', 'mad', 'had', 'pad'], 'desk': [], 'dig': ['big', 'pig', 'wig', 'fig'],
+    'dip': ['tip', 'hip', 'lip', 'sip', 'zip', 'ship'], 'dog': ['log', 'fog', 'frog', 'hog', 'jog'], 'doll': [],
+    'door': ['floor', 'more', 'four', 'poor'], 'dry': ['try', 'cry', 'fry'], 'duck': ['luck', 'truck', 'tuck'],
+}
+# a word in two lessons with another sound to check: the lesson decides (cat in L2 short a → cut, cot; in L8 c → bat, hat …)
+RIVALS_BY = {(2, 'can'): [], (8, 'can'): ['man', 'fan', 'pan', 'ran', 'tan', 'van'],
+             (2, 'cap'): ['cup', 'cop'], (8, 'cap'): ['map', 'tap', 'lap', 'nap', 'gap'],
+             (2, 'cat'): ['cut', 'cot'], (8, 'cat'): ['bat', 'fat', 'hat', 'mat', 'pat', 'rat', 'sat'],
+             (2, 'fan'): ['fin', 'fun'], (9, 'fan'): ['can', 'man', 'pan', 'ran', 'tan', 'van'],
+             (7, 'fin'): ['fan', 'fun'], (9, 'fin'): ['pin', 'win', 'tin', 'bin', 'thin', 'chin'],
+             (7, 'fish'): [], (9, 'fish'): ['dish', 'wish'],
+             (2, 'cab'): ['cub'], (2, 'bat'): ['bit', 'but']}
+ALTS_L = {'see': ['sea'], 'tail': ['tale'], 'toe': ['tow'], 'nose': ['knows'], 'ax': ['axe'], 'pie': ['pi']}
+HARD_G = {'gift', 'girl', 'give', 'get', 'geese', 'gecko', 'giggle'}
+
+
+def first_ok(w):
+    """the fox can name this word's first sound with one letter sound"""
+    if w[:2] in LS.DIGRAPHS or (w[0] == 'c' and w[1:2] in ('e', 'i', 'y')) or (w[0] == 'g' and w[1:2] in ('e', 'i', 'y') and w not in HARD_G):
+        return False
+    return w[0] not in 'aeiou' or not LS.NOT_SHORT.match(w)
+
+
+def mark_of(w, sound, kind):
+    """which letter of the word the block's end shows at steps 1-2 (and darker at step 3): the first letter; in a short-vowel
+    lesson the first vowel (bag → a, bed → e) — the letter that decides there"""
+    if kind == 'vowel':
+        for i, ch in enumerate(w):
+            if ch in 'aeiou':
+                return i
+    return 0
+
+
+L_INFO = {n: LS.lesson(n) for n in LS.ALL}
+POOL = {}                                  # every pictured + recorded word of the 10 packs → (first lesson, pack entry)
+for n in LS.ALL:
+    for e in L_INFO[n]['targets'] + L_INFO[n]['others']:
+        POOL.setdefault(e['w'].lower(), (n, e))
+lesson_out = [{'n': 1, 'tb_id': 'FP.K.U1L1', 'sound': 'm', 'label': 'Mm', 'letters': 'Mm', 'kind': 'consonant'}]
+for n in LS.ALL[1:]:
+    L = L_INFO[n]
+    snd, kind = L['sound'], L['kind']
+    tg = [e['w'].lower() for e in L['targets']]
+    banned = {snd, 'k'} if snd == 'c' else {snd}
+    ok_other = lambda w: (LS.is_other(w, snd, kind) and not (banned & set(w)) and first_ok(w) and w not in tg)
+    rivals = {w: RIVALS_BY.get((n, w), RIVALS_L.get(w)) for w in tg}
+    missing = [w for w, r in rivals.items() if r is None]
+    assert not missing, f'L{n}: no rivals written for {missing}'
+    rhyme = {r for rs in rivals.values() for r in rs} | {o for o in POOL for w in tg if len(o) > 3 and len(w) > 3 and o[-3:] == w[-3:]}
+    own = [e['w'].lower() for e in L['others']]
+    rest = sorted((w for w in POOL if w not in own), key=lambda w: (w not in rhyme, POOL[w][0] > n, POOL[w][0], w))
+    others = [w for w in dict.fromkeys(own + rest) if ok_other(w)][:N_OTHER]
+    assert len(others) == N_OTHER, f'L{n}: only {len(others)} other words'
+    ent = lambda w: POOL[w][1] if w not in tg else next(e for e in L['targets'] if e['w'].lower() == w)
+    ws = []
+    for w in tg:
+        e = {'w': w, 'm': True, 'first': w[0], 'ko': ent(w).get('ko') or '', 'alts': ALTS_L.get(w, []), 'rivals': rivals[w]}
+        if mark_of(w, snd, kind):
+            e['mark'] = mark_of(w, snd, kind)
+        ws.append(e)
+    for w in others:
+        e = {'w': w, 'm': False, 'first': w[0], 'ko': ent(w).get('ko') or ''}
+        if mark_of(w, snd, kind):
+            e['mark'] = mark_of(w, snd, kind)
+        ws.append(e)
+    letters = snd.upper() + snd
+    lesson_out.append({'n': n, 'tb_id': L['tb_id'], 'sound': snd, 'label': L['label'], 'letters': letters, 'kind': kind, 'words': ws})
+    traps = [w for w in others if w in rhyme]
+    print(f"L{n:<2} {L['tb_id']} /{snd}/ targets {len(tg):2}: {' '.join(tg)}")
+    print(f"{'':20}others {len(others)}: {' '.join(others)}   (rhyme traps: {' '.join(traps) or '-'})")
+
 out = {
-    'book': 'FPR K (From Phonics to Reading K) · Unit 1 (Lessons 1-5)',
-    'source': 'SAD·FPR 단어 연구 자료집 v1.0 (2026-10-05) · b2_book_FPRK.json',
+    'book': 'FPR K (From Phonics to Reading K) · Unit 1 (Lessons 1-5) · Unit 2 (Lessons 6-10)',
+    'source': 'Lesson 1: SAD·FPR 단어 연구 자료집 v1.0 (2026-10-05) · b2_book_FPRK.json + lesson pack FP.K.U1L1; '
+              'Lessons 2-10: the Constella lesson packs (phonics-kit tools/lessons.py)',
     'target': 'm',
     'excluded': EXCLUDED,
+    # Lesson 1's blocks (kept here too: the tools and QA scripts read `words`)
     'words': words,
+    # the lessons in order: Lesson 1's words are `words` above (no copy); Lessons 2-10 carry their own
+    'lessons': lesson_out,
 }
 dst = ROOT / 'src' / 'data' / 'words.json'
 dst.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
-for e in words:
-    print(f"{'M' if e['m'] else ' '} {e['w']:9s} {e['ko'][:12]:12s} L{e['lessons'][:4]} p{e['pages'][:4]}")
-print('m', sum(e['m'] for e in words), 'other', sum(not e['m'] for e in words), '→', dst)
+print('→', dst)

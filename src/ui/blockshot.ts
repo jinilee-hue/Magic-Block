@@ -63,13 +63,13 @@ function setup(): Kit | null {
 }
 
 /** a picture of the game's block for this word (PNG data URL), or null without WebGL */
-export function blockShot(word: string, color: Pastel): string | null {
-  const id = `${word}|${color.name}`;
+export function blockShot(word: string, color: Pastel, mark = 0): string | null {
+  const id = `${word}|${color.name}|${mark}`;
   const hit = cache.get(id);
   if (hit) return hit;
   if (kit === undefined) kit = setup();
   if (!kit) return null;
-  const tex = new THREE.CanvasTexture(paintBlock(word, color));
+  const tex = new THREE.CanvasTexture(paintBlock(word, color, 1, 'big', mark));
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = kit.r.capabilities.getMaxAnisotropy();
   const mat = blockMaterial(tex);
@@ -82,8 +82,8 @@ export function blockShot(word: string, color: Pastel): string | null {
 }
 
 /** the block's picture as an <img> for the book (null: fall back to a chip) */
-export function blockImg(word: string, color: Pastel): HTMLImageElement | null {
-  const url = blockShot(word, color);
+export function blockImg(word: string, color: Pastel, mark = 0): HTMLImageElement | null {
+  const url = blockShot(word, color, mark);
   if (!url) return null;
   const img = new Image();
   img.className = 'jb'; img.src = url; img.alt = word; img.draggable = false;

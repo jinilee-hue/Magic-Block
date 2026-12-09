@@ -1,5 +1,7 @@
-"""Picture cards for the m-words: the lesson pack's pictures (FP.K.U1L1 = the representative images) where it has the
-word, else the official FPR K images imported for Phonics Island (phonics-island-3d/public/cards2/) — see fit_cards.py.
+"""Picture cards for the m-words — since 2026-12-08 every lesson's sound words (Lessons 1-10, words.json `lessons`): the
+lesson packs' pictures (= the representative images) where a pack has the word, else the official FPR K images imported
+for Phonics Island (phonics-island-3d/public/cards2/) — see fit_cards.py. Only the cards new in this run are fitted (the
+ones already here stay as they are; fit_cards.py alone re-fits them all).
 usage: /Users/jini/.hermes/bin/uv run --with pillow --with numpy python tools/import_cards.py
 → public/cards/<word>.webp + src/data/cards.json (the words that have a card; the game shows a card only for those)
   and prints which m-words still have no picture. To add one: save it as public/cards/<word>.webp (square, transparent
@@ -18,14 +20,16 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 from fit_cards import source as fit_source  # noqa: E402
 
-words = [w['w'] for w in json.loads((ROOT / 'src/data/words.json').read_text())['words'] if w['m']]
-have, missing = [], []
+wd = json.loads((ROOT / 'src/data/words.json').read_text())
+words = list(dict.fromkeys(w['w'] for w in wd['words'] + [w for L in wd.get('lessons', []) for w in L.get('words', [])] if w['m']))
+have, missing, new = [], [], []
 for w in words:
     src = PI / 'cards2' / f'{w}.webp'
     dst = OUT / f'{w}.webp'
     if dst.exists():
-        have.append(w)                      # already here (imported before, or added by hand); fit_all re-fits it
+        have.append(w)                      # already here (imported before, or added by hand)
     elif src.exists() or fit_source(w).exists():
+        new.append(w)
         if src.exists():
             shutil.copyfile(src, dst)
         else:                               # pack only: a placeholder that fit_all replaces from the pack picture
@@ -42,4 +46,4 @@ print('no picture yet:', ', '.join(missing) or '-')
 # capped at one common visual size)
 from fit_cards import fit_all  # noqa: E402
 
-fit_all()
+fit_all(only=set(new))

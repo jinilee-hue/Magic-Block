@@ -148,7 +148,8 @@
   const UNRELEASED = { td: 't', dd: 'd', kd: 'k', gd: 'g', pd: 'p', bd: 'b' };
   // dx (the flap) stays itself: a Korean 미러's ㄹ is a flap, which is an r there, while an American "water"'s flap is a t —
   // near both (NEAR below)
-  const RENAME = { axr: 'er', ax: 'ah', ix: 'ih', nx: 'n', el: 'l', em: 'm', en: 'n' };
+  // o: the server's bare 'o' (comb 'k o m', toe 't o' — 2026-12-08, lessons 4 / 8) is the ow of 'k ow m'
+  const RENAME = { axr: 'er', ax: 'ah', ix: 'ih', nx: 'n', el: 'l', em: 'm', en: 'n', o: 'ow' };
   /** server phoneme symbols -> plain ARPABET; the Korean "eu" insertions are dropped (feedback, not a different word) */
   PA.norm = function (list) {
     const out = [];

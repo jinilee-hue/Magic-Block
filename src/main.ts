@@ -5,8 +5,8 @@ import { applyLang, onLang } from './core/lang';
 import { micTest } from './core/mic';
 import { isTalking, onTalk, said, say } from './core/speech';
 import { sttPreload, sttState } from './core/stt';
-import { Game } from './game/game';
-import { LEVELS } from './game/levels';
+import { Game, type Lesson } from './game/game';
+import { LEVELS, clampLesson } from './game/levels';
 import { SpinHint } from './game/spinhint';
 import { Stage } from './game/stage';
 import { Tower, type WordInfo } from './game/tower';
@@ -21,7 +21,9 @@ import { Shop } from './ui/shop';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector(s) as T;
 const params = new URLSearchParams(location.search);
-const WORDS = (wordData as { words: WordInfo[] }).words;
+// the FPR K lessons 1-10 (tools/build_words.py): Lesson 1's words are the file's `words`, the others carry their own
+const DATA = wordData as unknown as { words: WordInfo[]; lessons: (Omit<Lesson, 'words'> & { words?: WordInfo[] })[] };
+const LESSONS: Lesson[] = DATA.lessons.map((l) => ({ ...l, words: l.words ?? DATA.words }));
 
 async function loadFonts() {
   const base = new URL('./fonts/', location.href).href;
@@ -82,13 +84,21 @@ async function boot() {
   void fox.load();
 
   const seed = params.has('seed') ? Number(params.get('seed')) : undefined;
-  const game = new Game(stage, tower, hud, fox, confetti, WORDS, seed);
+  const game = new Game(stage, tower, hud, fox, confetti, LESSONS, seed);
   // switching EN | 한 while a player is looking for a block: the fox calls the turn again in the new language
   onLang(() => { if (game.state === 'choose' && !isTalking()) void say([game.turn ? 't:turn2' : 't:turn1']); });
   game.test.fake = params.has('fake');
   game.forceM = (params.get('m') ?? '').split(',').filter(Boolean);
-  // ?level=N (tests, a demo): the next START plays that level; the game's end moves and saves it as usual
-  if (params.has('level')) game.lv = { level: Math.min(LEVELS.length, Math.max(1, Number(params.get('level')) || 1)), poor: 0 };
+  // ?lesson=N&step=N (tests, a demo; ?level=N = the step, as before the lessons): the next START plays that lesson and
+  // step (a lesson alone starts at its step 1); the game's end moves and saves it as usual
+  const stepQ = params.get('step') ?? params.get('level');
+  if (params.has('lesson') || stepQ != null) {
+    game.lv = {
+      lesson: params.has('lesson') ? clampLesson(Number(params.get('lesson'))) : game.lv.lesson,
+      level: stepQ != null ? Math.min(LEVELS.length, Math.max(1, Number(stepQ) || 1)) : params.has('lesson') ? 1 : game.lv.level,
+      poor: 0,
+    };
+  }
   game.buildTower(false);
   // the title screen (the game's tower with the logo and START over it, blocks lying on the table, the fox waving)
   const title = new Title(hud.app, stage, tower, fox, confetti);

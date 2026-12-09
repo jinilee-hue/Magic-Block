@@ -24,7 +24,9 @@ export const TITLE_LAYERS = 11;
 export const M_PER_GAME = 14;
 const DG = 0.035, HG = 0.012;                // gaps between blocks / layers
 
-export interface WordInfo { w: string; m: boolean; first: string; ko: string; alts?: string[]; rivals?: string[] }
+/** a block's word. m = it has the lesson's sound (the name stays from Lesson 1's /m/; tools/build_words.py); mark = the
+ *  letter its ends show at the first levels (default 0, the first letter; a short-vowel lesson's vowel: bag → 1) */
+export interface WordInfo { w: string; m: boolean; first: string; ko: string; alts?: string[]; rivals?: string[]; mark?: number }
 /** an other word that rhymes with an m-word (pan/man, cap/map, spoon/moon …): one of its read-check rivals, or the same
  *  last three letters */
 export const rhymes = (o: WordInfo, m: WordInfo) => !!m.rivals?.includes(o.w) || (o.w.length > 3 && m.w.length > 3 && o.w.slice(-3) === m.w.slice(-3));
@@ -98,8 +100,8 @@ export function blockGeometry() {
 }
 
 /** paint a block's atlas; k = resolution multiplier (2 for the big presented block); ends = what the end faces show
- *  (levels.ts) */
-export function paintBlock(word: string, p: Pastel, k = 1, ends: Ends = 'big'): HTMLCanvasElement {
+ *  (levels.ts); mark = the letter the ends single out (WordInfo.mark: the first letter, or a short-vowel lesson's vowel) */
+export function paintBlock(word: string, p: Pastel, k = 1, ends: Ends = 'big', mark = 0): HTMLCanvasElement {
   const cv = document.createElement('canvas'); cv.width = AW * k; cv.height = AH * k;
   const g = cv.getContext('2d')!;
   g.scale(k, k);
@@ -118,7 +120,7 @@ export function paintBlock(word: string, p: Pastel, k = 1, ends: Ends = 'big'): 
   g.fillStyle = bottom; g.fillRect(BOTTOM.x - 4, 0, AW - BOTTOM.x + 4, AH);
   // the word on the long faces; on the narrow ends only its first letter, big (user: "젠가 블럭에서 넓은 면에만 전체 단어
   // 스펠링 다 들어가고 좁은 끝 부분에는 단어의 첫번째 스펠링만") — from level 3 the whole word there, letters all one size
-  // (rest = a paler ink for all but the first letter)
+  // (rest = a paler ink for all but the first letter — in a short-vowel lesson all but the vowel: `mark`)
   const text = (str: string, x: number, w: number, pad: number, max: number, rest?: string) => {
     let size = max;
     g.font = `700 ${size}px ECP, Baloo, sans-serif`;
@@ -137,12 +139,15 @@ export function paintBlock(word: string, p: Pastel, k = 1, ends: Ends = 'big'): 
     g.fillStyle = p.light; g.globalAlpha = 0.9; g.fillText(str, cx, by + size * 0.035);
     g.globalAlpha = 1; g.fillStyle = p.ink;
     if (!rest) { g.fillText(str, cx, by); return; }
-    const x0 = cx - m.width / 2;
-    g.textAlign = 'left'; g.fillText(str[0], x0, by);
-    g.fillStyle = rest; g.fillText(str.slice(1), x0 + g.measureText(str[0]).width, by);
+    const x0 = cx - m.width / 2, i = Math.min(Math.max(0, mark), str.length - 1);
+    const pre = str.slice(0, i), mid = str[i], post = str.slice(i + 1);
+    g.textAlign = 'left';
+    g.fillStyle = rest; g.fillText(pre, x0, by);
+    g.fillStyle = p.ink; g.fillText(mid, x0 + g.measureText(pre).width, by);
+    g.fillStyle = rest; g.fillText(post, x0 + g.measureText(pre + mid).width, by);
   };
   text(word, LONG.x, LONG.w, 36, AH * 0.61);
-  if (ends === 'big') text(word[0], END.x, END.w, 10, AH * 0.66);
+  if (ends === 'big') text(word[Math.min(Math.max(0, mark), word.length - 1)], END.x, END.w, 10, AH * 0.66);
   else text(word, END.x, END.w, 14, AH * 0.61, ends === 'small' ? mixHex(p.ink, p.base, 0.45) : undefined);
   return cv;
 }
@@ -237,7 +242,7 @@ export class Tower {
         const word = grid[layer][slot] ?? others.pop()!;
         const choices = PASTELS.filter((p) => !used.has(p.name));
         const color = choices[Math.floor(r() * choices.length)]; used.add(color.name);
-        const mat = blockMaterial(makeTexture(paintBlock(word.w, color, 1, this.ends), this.aniso));
+        const mat = blockMaterial(makeTexture(paintBlock(word.w, color, 1, this.ends, word.mark), this.aniso));
         const mesh = new THREE.Mesh(geo, mat);
         mesh.castShadow = true; mesh.receiveShadow = true;
         const axis: 'x' | 'z' = layer % 2 === 0 ? 'x' : 'z';
@@ -403,7 +408,7 @@ export class Tower {
     const scene = this.stage.scene;
     scene.attach(b.mesh);
     // crisper texture for the close-up
-    const hi = makeTexture(paintBlock(b.word.w, b.color, 2, this.ends), this.aniso);
+    const hi = makeTexture(paintBlock(b.word.w, b.color, 2, this.ends, b.word.mark), this.aniso);
     const lo = b.mat.map; b.mat.map = hi; b.mat.emissiveMap = hi; b.mat.needsUpdate = true; lo?.dispose();
     b.mesh.castShadow = false;
     const p0 = b.mesh.position.clone(), q0 = b.mesh.quaternion.clone(), s0 = b.mesh.scale.x;
@@ -556,7 +561,7 @@ export class Tower {
       if (!word) return;
       const choices = PASTELS.filter((p) => !used.has(p.name));
       const color = choices[Math.floor(r() * choices.length)]; used.add(color.name);
-      const mat = blockMaterial(makeTexture(paintBlock(word.w, color), this.aniso));
+      const mat = blockMaterial(makeTexture(paintBlock(word.w, color, 1, 'big', word.mark), this.aniso));
       const mesh = new THREE.Mesh(geo, mat);
       mesh.castShadow = true; mesh.receiveShadow = true;
       const a = (yaw + (r() - 0.5) * 6) * Math.PI / 180;

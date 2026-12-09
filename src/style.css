@@ -83,6 +83,18 @@ svg { display: block; }
   background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.72)); box-shadow: 0 calc(.6 * var(--u)) calc(1.2 * var(--u)) rgba(70, 50, 120, .16);
   color: var(--purple); font-weight: 800; font-size: calc(2.1 * var(--u)); line-height: 1; letter-spacing: .06em; white-space: nowrap; pointer-events: none; }
 .level-tag b { font-size: calc(3.2 * var(--u)); letter-spacing: 0; }
+/* lessons 1-10 (2026-12-08): two rows — "LESSON 2 Aa" (the lesson's letters in the word font, pink) over a smaller "LEVEL 1".
+   A plate under the logo: as wide as the logo at least, from the logo's left edge (a longer "LESSON 10 Dd" grows to the right
+   instead of past the screen's edge) */
+.hud > .level-tag { left: calc(2.4 * var(--u)); translate: none; min-width: calc(14.67 * var(--u)); box-sizing: border-box;
+  flex-direction: column; align-items: center; gap: calc(.3 * var(--u)); border-radius: calc(2.6 * var(--u));
+  padding: calc(.75 * var(--u)) calc(1.4 * var(--u)) calc(.6 * var(--u)); }
+.level-tag > span { display: flex; align-items: baseline; gap: calc(.55 * var(--u)); }
+.level-tag .lt-lesson { font-size: calc(1.9 * var(--u)); }
+.level-tag .lt-lesson b { font-size: calc(2.9 * var(--u)); }
+.level-tag i { font-style: normal; font-family: var(--font-word); font-weight: 700; font-size: calc(2.9 * var(--u)); letter-spacing: .02em; color: var(--pink-edge); }
+.level-tag .lt-level { font-size: calc(1.5 * var(--u)); opacity: .85; }
+.level-tag .lt-level b { font-size: calc(2.2 * var(--u)); }
 .app:not([data-screen="game"]) .hud, .app:not([data-screen="game"]) .dock { opacity: 0; translate: 0 calc(-3 * var(--u)); pointer-events: none; }
 .app:not([data-screen="game"]) .hud > * { pointer-events: none; }
 
@@ -503,6 +515,7 @@ svg { display: block; }
 .level-up > b { font-size: calc(5 * var(--u)); letter-spacing: .02em; }
 .level-up span { font-size: calc(2.4 * var(--u)); letter-spacing: .08em; }
 .level-up span b { font-size: calc(3.1 * var(--u)); letter-spacing: 0; }
+.level-up span i { font-style: normal; font-family: var(--font-word); font-weight: 700; font-size: calc(3.1 * var(--u)); letter-spacing: .02em; }
 @keyframes levelUp { from { transform: scale(.2) rotate(-14deg); opacity: 0; } }
 .result-actions { display: flex; align-items: center; justify-content: center; gap: calc(4.2 * var(--u)); animation: rise .5s .5s both; }
 /* Box buttons (Pick Again · Start Game · Play Again · Home · the shop's close) = the corner buttons' candy boxes
@@ -644,6 +657,12 @@ svg { display: block; }
   .hud::before { top: calc(12px + env(safe-area-inset-top)); left: calc(12px + env(safe-area-inset-left)); width: 64px; height: 45px; }
   .hud > .level-tag { top: calc(59px + env(safe-area-inset-top)); left: calc(44px + env(safe-area-inset-left)); gap: 3px; padding: 3px 8px 2px; font-size: 12px; }
   .level-tag b { font-size: 15px; }
+  .hud > .level-tag { left: calc(12px + env(safe-area-inset-left)); min-width: 64px; gap: 1px; border-radius: 12px; padding: 3px 7px 3px; }
+  .level-tag > span { gap: 3px; }
+  .level-tag .lt-lesson { font-size: 11px; }
+  .level-tag .lt-lesson b, .level-tag i { font-size: 14px; }
+  .level-tag .lt-level { font-size: 10px; }
+  .level-tag .lt-level b { font-size: 12px; }
   /* player cards: the whole card a third bigger (name 12 px), clear of the notch */
   .pcard { --u: 4.5px; }
   #p1 { left: calc(17px + env(safe-area-inset-left)); }    /* 12 px even while the turn's card is scaled up 6 % */
@@ -694,6 +713,7 @@ svg { display: block; }
      78 px block ≈ 12 px letters, three a row up to 9 words; 10 or more words go four a row to stay on the screen) */
   .level-up span { font-size: 12px; }
   .level-up span b { font-size: 15px; }
+  .level-up span i { font-size: 15px; }
   .result { gap: 6px; padding: 20px 0 14px; }   /* room for LEVEL UP! over the book; 14 px under the buttons */
   .book .page { width: 256px; padding: 4px 8px; gap: 2px; }
   .page .ava { width: 38px; height: 38px; }

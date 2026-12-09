@@ -73,11 +73,14 @@ export class Hud {
     this.hideCard();
   }
 
-  /** the game's level under the logo (display only — levels.ts), and the ✕ marks a player has at it (2 at level 6) */
-  setLevel(n: number, strikes: number) {
+  /** the game's lesson and level under the logo (display only — levels.ts; "LESSON 2 · Aa" over "LEVEL 1"), and the ✕
+   *  marks a player has at it (2 at level 6) */
+  setLevel(n: number, strikes: number, lesson: { n: number; letters: string } = { n: 1, letters: 'Mm' }) {
     const el = $('#level');
-    el.querySelector('b')!.textContent = String(n);
-    el.setAttribute('aria-label', `Level ${n}`);
+    el.querySelector('.lt-level b')!.textContent = String(n);
+    el.querySelector('.lt-lesson b')!.textContent = String(lesson.n);
+    el.querySelector('.lt-lesson i')!.textContent = lesson.letters;
+    el.setAttribute('aria-label', `Lesson ${lesson.n} ${lesson.letters}, level ${n}`);
     this.cards.forEach((c) => c.querySelectorAll<HTMLElement>('.strikes i').forEach((m, i) => { m.hidden = i >= strikes; }));
   }
 
@@ -250,28 +253,38 @@ export class Hud {
   }
   hideCard() { const el = this.picCard; el.getAnimations().forEach((a) => a.cancel()); el.hidden = true; }
 
-  /** wrong block: its word pops up with the first letter big (the first sound the fox says) */
-  letterPop(x: number, y: number, word: string, c: Pastel) {
+  /** wrong block: its word pops up with the first letter big (the first sound the fox says) — in a short-vowel lesson
+   *  its vowel (mark: "bed" has e, not a) */
+  letterPop(x: number, y: number, word: string, c: Pastel, mark = 0) {
     const el = document.createElement('div');
     el.className = 'letter-pop';
     el.style.left = `${x}px`; el.style.top = `${y}px`;
     el.style.setProperty('--bc', c.base); el.style.setProperty('--tc', c.ink);
-    const first = document.createElement('b'); first.textContent = word[0];
-    const rest = document.createElement('span'); rest.textContent = word.slice(1);
-    el.append(first, rest);
+    const i = Math.min(Math.max(0, mark), word.length - 1);
+    const big = document.createElement('b'); big.textContent = word[i];
+    const span = (t: string) => { const e = document.createElement('span'); e.textContent = t; return e; };
+    if (i) el.append(span(word.slice(0, i)));
+    el.append(big, span(word.slice(i + 1)));
     this.app.append(el);
     setTimeout(() => el.classList.add('out'), 3600);
     setTimeout(() => el.remove(), 4200);
   }
 
   // ── result book ────────────────────────────────────────────────────────────────────────────────────────
-  /** max = the ✕ marks at this level; up = the new level when it went up (LEVEL UP! over the book), else 0 */
-  showResult(players: { got: Got[]; strikes?: number }[], winner: number, max = 3, up = 0) {
+  /** max = the ✕ marks at this level; up = the next game's step when it went up, or its new lesson (LEVEL UP! over the
+   *  book: "LEVEL 3" / "LESSON 2 · Aa"), else null */
+  showResult(players: { got: Got[]; strikes?: number }[], winner: number, max = 3,
+    up: { lesson: number; level: number; letters: string; newLesson: boolean } | null = null) {
     const res = $('#result');
     res.hidden = false;
     const lu = $('#levelUp');
     lu.hidden = !up;
-    lu.querySelector('span b')!.textContent = String(up);
+    if (up) {
+      const sp = lu.querySelector('span')!;
+      sp.textContent = up.newLesson ? 'LESSON ' : 'LEVEL ';
+      const b = document.createElement('b'); b.textContent = String(up.newLesson ? up.lesson : up.level); sp.append(b);
+      if (up.newLesson) { const i = document.createElement('i'); i.textContent = up.letters; sp.append(' · ', i); }
+    }
     res.querySelectorAll<HTMLElement>('.page').forEach((page, p) => {
       const got = players[p].got, n = Math.min(max, players[p].strikes ?? 0), st = starsFor(got.length);
       page.classList.toggle('winner', winner === p);
@@ -287,7 +300,7 @@ export class Hud {
       // 넣어줘"), three to a row (four, smaller, only for 13-14: 12 still fit the page); a chip if there is no WebGL
       words.classList.add('blocks'); words.classList.toggle('many', got.length > 12);
       got.forEach((g, i) => {
-        const c = blockImg(g.word.w, g.color) ?? chip(g, false);
+        const c = blockImg(g.word.w, g.color, g.word.mark ?? 0) ?? chip(g, false);
         c.style.animationDelay = `${0.5 + i * 0.06}s`; c.addEventListener('click', () => this.onWord(g.word.w)); words.append(c);
       });
     });

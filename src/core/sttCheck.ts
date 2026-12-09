@@ -8,7 +8,8 @@
 //   (c) nothing:                               sT   = log P(target) must not be tiny      → not a cough or chatter
 //   (d) whisper's own no-speech guess must be low (music / noise: ≥ 0.44; accepted readings: 99% under 0.34)
 // Rivals starting with b are not held against the child: a Korean speaker's word-initial m is often half a b
-// (denasalised), and it is the same lip sound. Thresholds from tools/qa/stt_grid.py (28 words × 7 voices × 4 rooms):
+// (denasalised), and it is the same lip sound — so only for words starting with m or p (Lessons 1-10: dig/big is a real
+// misreading). Thresholds from tools/qa/stt_grid.py (28 words × 7 voices × 4 rooms):
 // correct readings 89% per try (child / adult English voices 89-99%, strongly Korean-accented 74-87%) vs 46% for the
 // transcript alone; the same word with another first sound passes 11-13%, other words 4%, Korean chatter 9%,
 // music / noise 0%. Leaning to "pass": after 3 real tries the turn passes anyway ("Good try!").
@@ -118,7 +119,7 @@ export async function checkReading(p: AsrParts, audio: Float32Array, target: str
   let best = -Infinity, rival = '';
   const rv: Record<string, number> = {};
   for (const r of rivals) {
-    if (rule.freeOnsets.includes(r[0]!)) continue;
+    if (rule.freeOnsets.includes(r[0]!) && 'mp'.includes(target[0]!)) continue;
     const s = await word(r);
     rv[r] = +s.toFixed(2);
     if (s > best) { best = s; rival = r; }

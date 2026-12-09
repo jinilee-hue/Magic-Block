@@ -1,6 +1,6 @@
 {
- "book": "FPR K (From Phonics to Reading K) · Unit 1 (Lessons 1-5)",
- "source": "SAD·FPR 단어 연구 자료집 v1.0 (2026-10-05) · b2_book_FPRK.json",
+ "book": "FPR K (From Phonics to Reading K) · Unit 1 (Lessons 1-5) · Unit 2 (Lessons 6-10)",
+ "source": "Lesson 1: SAD·FPR 단어 연구 자료집 v1.0 (2026-10-05) · b2_book_FPRK.json + lesson pack FP.K.U1L1; Lessons 2-10: the Constella lesson packs (phonics-kit tools/lessons.py)",
  "target": "m",
  "excluded": {
   "mitten": "not in the lesson pack",
@@ -1196,6 +1196,2610 @@
     30
    ],
    "cat": "인쇄+그림"
+  }
+ ],
+ "lessons": [
+  {
+   "n": 1,
+   "tb_id": "FP.K.U1L1",
+   "sound": "m",
+   "label": "Mm",
+   "letters": "Mm",
+   "kind": "consonant"
+  },
+  {
+   "n": 2,
+   "tb_id": "FP.K.U1L2",
+   "sound": "a",
+   "label": "Short a",
+   "letters": "Aa",
+   "kind": "vowel",
+   "words": [
+    {
+     "w": "ant",
+     "m": true,
+     "first": "a",
+     "ko": "개미",
+     "alts": [],
+     "rivals": []
+    },
+    {
+     "w": "apple",
+     "m": true,
+     "first": "a",
+     "ko": "사과",
+     "alts": [],
+     "rivals": []
+    },
+    {
+     "w": "ax",
+     "m": true,
+     "first": "a",
+     "ko": "도끼",
+     "alts": [
+      "axe"
+     ],
+     "rivals": [
+      "ox"
+     ]
+    },
+    {
+     "w": "bag",
+     "m": true,
+     "first": "b",
+     "ko": "봉투",
+     "alts": [],
+     "rivals": [
+      "big",
+      "bug"
+     ],
+     "mark": 1
+    },
+    {
+     "w": "bat",
+     "m": true,
+     "first": "b",
+     "ko": "야구방망이",
+     "alts": [],
+     "rivals": [
+      "bit",
+      "but"
+     ],
+     "mark": 1
+    },
+    {
+     "w": "cab",
+     "m": true,
+     "first": "c",
+     "ko": "택시",
+     "alts": [],
+     "rivals": [
+      "cub"
+     ],
+     "mark": 1
+    },
+    {
+     "w": "can",
+     "m": true,
+     "first": "c",
+     "ko": "~할 수 있다",
+     "alts": [],
+     "rivals": [],
+     "mark": 1
+    },
+    {
+     "w": "cap",
+     "m": true,
+     "first": "c",
+     "ko": "(챙 달린) 모자",
+     "alts": [],
+     "rivals": [
+      "cup",
+      "cop"
+     ],
+     "mark": 1
+    },
+    {
+     "w": "cat",
+     "m": true,
+     "first": "c",
+     "ko": "고양이",
+     "alts": [],
+     "rivals": [
+      "cut",
+      "cot"
+     ],
+     "mark": 1
+    },
+    {
+     "w": "fan",
+     "m": true,
+     "first": "f",
+     "ko": "부채(선풍기)",
+     "alts": [],
+     "rivals": [
+      "fin",
+      "fun"
+     ],
+     "mark": 1
+    },
+    {
+     "w": "hat",
+     "m": true,
+     "first": "h",
+     "ko": "모자",
+     "alts": [],
+     "rivals": [
+      "hit",
+      "hot",
+      "hut"
+     ],
+     "mark": 1
+    },
+    {
+     "w": "jam",
+     "m": true,
+     "first": "j",
+     "ko": "잼",
+     "alts": [],
+     "rivals": [],
+     "mark": 1
+    },
+    {
+     "w": "pan",
+     "m": true,
+     "first": "p",
+     "ko": "팬",
+     "alts": [],
+     "rivals": [
+      "pin",
+      "pun"
+     ],
+     "mark": 1
+    },
+    {
+     "w": "van",
+     "m": true,
+     "first": "v",
+     "ko": "밴",
+     "alts": [],
+     "rivals": [],
+     "mark": 1
+    },
+    {
+     "w": "bed",
+     "m": false,
+     "first": "b",
+     "ko": "침대",
+     "mark": 1
+    },
+    {
+     "w": "bite",
+     "m": false,
+     "first": "b",
+     "ko": "물다",
+     "mark": 1
+    },
+    {
+     "w": "hop",
+     "m": false,
+     "first": "h",
+     "ko": "깡충 뛰다",
+     "mark": 1
+    },
+    {
+     "w": "log",
+     "m": false,
+     "first": "l",
+     "ko": "통나무",
+     "mark": 1
+    },
+    {
+     "w": "milk",
+     "m": false,
+     "first": "m",
+     "ko": "우유",
+     "mark": 1
+    },
+    {
+     "w": "moon",
+     "m": false,
+     "first": "m",
+     "ko": "달",
+     "mark": 1
+    },
+    {
+     "w": "mop",
+     "m": false,
+     "first": "m",
+     "ko": "대걸레",
+     "mark": 1
+    },
+    {
+     "w": "nose",
+     "m": false,
+     "first": "n",
+     "ko": "코",
+     "mark": 1
+    },
+    {
+     "w": "pin",
+     "m": false,
+     "first": "p",
+     "ko": "핀",
+     "mark": 1
+    },
+    {
+     "w": "pot",
+     "m": false,
+     "first": "p",
+     "ko": "냄비",
+     "mark": 1
+    },
+    {
+     "w": "run",
+     "m": false,
+     "first": "r",
+     "ko": "달리다",
+     "mark": 1
+    },
+    {
+     "w": "sit",
+     "m": false,
+     "first": "s",
+     "ko": "앉다",
+     "mark": 1
+    },
+    {
+     "w": "slide",
+     "m": false,
+     "first": "s",
+     "ko": "미끄럼틀을 타다",
+     "mark": 2
+    },
+    {
+     "w": "swing",
+     "m": false,
+     "first": "s",
+     "ko": "그네를 타다",
+     "mark": 2
+    },
+    {
+     "w": "big",
+     "m": false,
+     "first": "b",
+     "ko": "큰",
+     "mark": 1
+    },
+    {
+     "w": "fin",
+     "m": false,
+     "first": "f",
+     "ko": "지느러미",
+     "mark": 1
+    },
+    {
+     "w": "hit",
+     "m": false,
+     "first": "h",
+     "ko": "치다",
+     "mark": 1
+    },
+    {
+     "w": "cup",
+     "m": false,
+     "first": "c",
+     "ko": "컵",
+     "mark": 1
+    },
+    {
+     "w": "cut",
+     "m": false,
+     "first": "c",
+     "ko": "자르다",
+     "mark": 1
+    },
+    {
+     "w": "doll",
+     "m": false,
+     "first": "d",
+     "ko": "인형",
+     "mark": 1
+    },
+    {
+     "w": "egg",
+     "m": false,
+     "first": "e",
+     "ko": "알"
+    },
+    {
+     "w": "feet",
+     "m": false,
+     "first": "f",
+     "ko": "발",
+     "mark": 1
+    },
+    {
+     "w": "fox",
+     "m": false,
+     "first": "f",
+     "ko": "여우",
+     "mark": 1
+    },
+    {
+     "w": "gift",
+     "m": false,
+     "first": "g",
+     "ko": "선물",
+     "mark": 1
+    },
+    {
+     "w": "kite",
+     "m": false,
+     "first": "k",
+     "ko": "연",
+     "mark": 1
+    },
+    {
+     "w": "lid",
+     "m": false,
+     "first": "l",
+     "ko": "뚜껑",
+     "mark": 1
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "tb_id": "FP.K.U1L3",
+   "sound": "s",
+   "label": "Ss",
+   "letters": "Ss",
+   "kind": "consonant",
+   "words": [
+    {
+     "w": "saw",
+     "m": true,
+     "first": "s",
+     "ko": "톱",
+     "alts": [],
+     "rivals": [
+      "paw",
+      "jaw",
+      "raw",
+      "law"
+     ]
+    },
+    {
+     "w": "seal",
+     "m": true,
+     "first": "s",
+     "ko": "물개",
+     "alts": [],
+     "rivals": [
+      "meal",
+      "real",
+      "deal",
+      "heal"
+     ]
+    },
+    {
+     "w": "see",
+     "m": true,
+     "first": "s",
+     "ko": "보다",
+     "alts": [
+      "sea"
+     ],
+     "rivals": [
+      "bee",
+      "tea",
+      "knee",
+      "pea",
+      "tree"
+     ]
+    },
+    {
+     "w": "sink",
+     "m": true,
+     "first": "s",
+     "ko": "싱크대",
+     "alts": [],
+     "rivals": [
+      "pink",
+      "link",
+      "wink",
+      "ink"
+     ]
+    },
+    {
+     "w": "sip",
+     "m": true,
+     "first": "s",
+     "ko": "홀짝이다",
+     "alts": [],
+     "rivals": [
+      "dip",
+      "hip",
+      "lip",
+      "tip",
+      "zip",
+      "rip"
+     ]
+    },
+    {
+     "w": "soap",
+     "m": true,
+     "first": "s",
+     "ko": "비누",
+     "alts": [],
+     "rivals": [
+      "hope",
+      "rope"
+     ]
+    },
+    {
+     "w": "sock",
+     "m": true,
+     "first": "s",
+     "ko": "양말",
+     "alts": [],
+     "rivals": [
+      "rock",
+      "lock",
+      "clock",
+      "dock"
+     ]
+    },
+    {
+     "w": "soup",
+     "m": true,
+     "first": "s",
+     "ko": "수프",
+     "alts": [],
+     "rivals": [
+      "hoop",
+      "loop"
+     ]
+    },
+    {
+     "w": "spoon",
+     "m": true,
+     "first": "s",
+     "ko": "숟가락",
+     "alts": [],
+     "rivals": [
+      "moon",
+      "noon"
+     ]
+    },
+    {
+     "w": "sun",
+     "m": true,
+     "first": "s",
+     "ko": "해",
+     "alts": [],
+     "rivals": [
+      "run",
+      "fun",
+      "bun"
+     ]
+    },
+    {
+     "w": "ant",
+     "m": false,
+     "first": "a",
+     "ko": "개미"
+    },
+    {
+     "w": "apple",
+     "m": false,
+     "first": "a",
+     "ko": "사과"
+    },
+    {
+     "w": "ball",
+     "m": false,
+     "first": "b",
+     "ko": "공"
+    },
+    {
+     "w": "bone",
+     "m": false,
+     "first": "b",
+     "ko": "뼈"
+    },
+    {
+     "w": "can",
+     "m": false,
+     "first": "c",
+     "ko": "~할 수 있다"
+    },
+    {
+     "w": "man",
+     "m": false,
+     "first": "m",
+     "ko": "남자"
+    },
+    {
+     "w": "milk",
+     "m": false,
+     "first": "m",
+     "ko": "우유"
+    },
+    {
+     "w": "moon",
+     "m": false,
+     "first": "m",
+     "ko": "달"
+    },
+    {
+     "w": "mop",
+     "m": false,
+     "first": "m",
+     "ko": "대걸레"
+    },
+    {
+     "w": "run",
+     "m": false,
+     "first": "r",
+     "ko": "달리다"
+    },
+    {
+     "w": "clock",
+     "m": false,
+     "first": "c",
+     "ko": "시계"
+    },
+    {
+     "w": "rock",
+     "m": false,
+     "first": "r",
+     "ko": "돌"
+    },
+    {
+     "w": "ink",
+     "m": false,
+     "first": "i",
+     "ko": "잉크"
+    },
+    {
+     "w": "lip",
+     "m": false,
+     "first": "l",
+     "ko": "입술"
+    },
+    {
+     "w": "tip",
+     "m": false,
+     "first": "t",
+     "ko": "조언"
+    },
+    {
+     "w": "tree",
+     "m": false,
+     "first": "t",
+     "ko": "나무"
+    },
+    {
+     "w": "dip",
+     "m": false,
+     "first": "d",
+     "ko": "담그다"
+    },
+    {
+     "w": "doll",
+     "m": false,
+     "first": "d",
+     "ko": "인형"
+    },
+    {
+     "w": "egg",
+     "m": false,
+     "first": "e",
+     "ko": "알"
+    },
+    {
+     "w": "feet",
+     "m": false,
+     "first": "f",
+     "ko": "발"
+    },
+    {
+     "w": "fox",
+     "m": false,
+     "first": "f",
+     "ko": "여우"
+    },
+    {
+     "w": "gate",
+     "m": false,
+     "first": "g",
+     "ko": "출입구"
+    },
+    {
+     "w": "gift",
+     "m": false,
+     "first": "g",
+     "ko": "선물"
+    },
+    {
+     "w": "heart",
+     "m": false,
+     "first": "h",
+     "ko": "하트 (모양)"
+    },
+    {
+     "w": "kite",
+     "m": false,
+     "first": "k",
+     "ko": "연"
+    },
+    {
+     "w": "lid",
+     "m": false,
+     "first": "l",
+     "ko": "뚜껑"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "tb_id": "FP.K.U1L4",
+   "sound": "t",
+   "label": "Tt",
+   "letters": "Tt",
+   "kind": "consonant",
+   "words": [
+    {
+     "w": "table",
+     "m": true,
+     "first": "t",
+     "ko": "탁자",
+     "alts": [],
+     "rivals": [
+      "cable"
+     ]
+    },
+    {
+     "w": "tail",
+     "m": true,
+     "first": "t",
+     "ko": "꼬리",
+     "alts": [
+      "tale"
+     ],
+     "rivals": [
+      "mail",
+      "nail",
+      "sail",
+      "rail",
+      "pail"
+     ]
+    },
+    {
+     "w": "ten",
+     "m": true,
+     "first": "t",
+     "ko": "열의",
+     "alts": [],
+     "rivals": [
+      "hen",
+      "pen",
+      "men",
+      "den"
+     ]
+    },
+    {
+     "w": "tent",
+     "m": true,
+     "first": "t",
+     "ko": "텐트",
+     "alts": [],
+     "rivals": [
+      "bent",
+      "rent",
+      "went",
+      "sent",
+      "dent"
+     ]
+    },
+    {
+     "w": "tie",
+     "m": true,
+     "first": "t",
+     "ko": "넥타이",
+     "alts": [],
+     "rivals": [
+      "pie",
+      "lie",
+      "die"
+     ]
+    },
+    {
+     "w": "tiger",
+     "m": true,
+     "first": "t",
+     "ko": "호랑이",
+     "alts": [],
+     "rivals": []
+    },
+    {
+     "w": "toast",
+     "m": true,
+     "first": "t",
+     "ko": "토스트",
+     "alts": [],
+     "rivals": [
+      "coast",
+      "roast",
+      "ghost",
+      "post"
+     ]
+    },
+    {
+     "w": "toe",
+     "m": true,
+     "first": "t",
+     "ko": "발가락",
+     "alts": [
+      "tow"
+     ],
+     "rivals": [
+      "go",
+      "no",
+      "row",
+      "doe"
+     ]
+    },
+    {
+     "w": "toy",
+     "m": true,
+     "first": "t",
+     "ko": "장난감",
+     "alts": [],
+     "rivals": [
+      "boy",
+      "joy",
+      "soy"
+     ]
+    },
+    {
+     "w": "tub",
+     "m": true,
+     "first": "t",
+     "ko": "욕조",
+     "alts": [],
+     "rivals": [
+      "rub",
+      "cub",
+      "sub"
+     ]
+    },
+    {
+     "w": "turkey",
+     "m": true,
+     "first": "t",
+     "ko": "칠면조",
+     "alts": [],
+     "rivals": []
+    },
+    {
+     "w": "turtle",
+     "m": true,
+     "first": "t",
+     "ko": "거북",
+     "alts": [],
+     "rivals": []
+    },
+    {
+     "w": "can",
+     "m": false,
+     "first": "c",
+     "ko": "~할 수 있다"
+    },
+    {
+     "w": "clock",
+     "m": false,
+     "first": "c",
+     "ko": "시계"
+    },
+    {
+     "w": "monkey",
+     "m": false,
+     "first": "m",
+     "ko": "원숭이"
+    },
+    {
+     "w": "moon",
+     "m": false,
+     "first": "m",
+     "ko": "달"
+    },
+    {
+     "w": "rock",
+     "m": false,
+     "first": "r",
+     "ko": "돌"
+    },
+    {
+     "w": "see",
+     "m": false,
+     "first": "s",
+     "ko": "보다"
+    },
+    {
+     "w": "sink",
+     "m": false,
+     "first": "s",
+     "ko": "싱크대"
+    },
+    {
+     "w": "six",
+     "m": false,
+     "first": "s",
+     "ko": "여섯의"
+    },
+    {
+     "w": "sock",
+     "m": false,
+     "first": "s",
+     "ko": "양말"
+    },
+    {
+     "w": "sun",
+     "m": false,
+     "first": "s",
+     "ko": "해"
+    },
+    {
+     "w": "mail",
+     "m": false,
+     "first": "m",
+     "ko": "우편물"
+    },
+    {
+     "w": "pie",
+     "m": false,
+     "first": "p",
+     "ko": "파이"
+    },
+    {
+     "w": "nail",
+     "m": false,
+     "first": "n",
+     "ko": "못"
+    },
+    {
+     "w": "doll",
+     "m": false,
+     "first": "d",
+     "ko": "인형"
+    },
+    {
+     "w": "egg",
+     "m": false,
+     "first": "e",
+     "ko": "알"
+    },
+    {
+     "w": "fox",
+     "m": false,
+     "first": "f",
+     "ko": "여우"
+    },
+    {
+     "w": "lid",
+     "m": false,
+     "first": "l",
+     "ko": "뚜껑"
+    },
+    {
+     "w": "man",
+     "m": false,
+     "first": "m",
+     "ko": "남자"
+    },
+    {
+     "w": "map",
+     "m": false,
+     "first": "m",
+     "ko": "지도"
+    },
+    {
+     "w": "mask",
+     "m": false,
+     "first": "m",
+     "ko": "가면"
+    },
+    {
+     "w": "mice",
+     "m": false,
+     "first": "m",
+     "ko": "쥐"
+    },
+    {
+     "w": "milk",
+     "m": false,
+     "first": "m",
+     "ko": "우유"
+    },
+    {
+     "w": "mirror",
+     "m": false,
+     "first": "m",
+     "ko": "거울"
+    },
+    {
+     "w": "mop",
+     "m": false,
+     "first": "m",
+     "ko": "대걸레"
+    },
+    {
+     "w": "mouse",
+     "m": false,
+     "first": "m",
+     "ko": "쥐"
+    },
+    {
+     "w": "mug",
+     "m": false,
+     "first": "m",
+     "ko": "머그잔"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "tb_id": "FP.K.U1L5",
+   "sound": "p",
+   "label": "Pp",
+   "letters": "Pp",
+   "kind": "consonant",
+   "words": [
+    {
+     "w": "paint",
+     "m": true,
+     "first": "p",
+     "ko": "물감",
+     "alts": [],
+     "rivals": [
+      "faint",
+      "saint"
+     ]
+    },
+    {
+     "w": "pat",
+     "m": true,
+     "first": "p",
+     "ko": "쓰다듬다",
+     "alts": [],
+     "rivals": [
+      "bat",
+      "cat",
+      "fat",
+      "hat",
+      "mat",
+      "rat",
+      "sat"
+     ]
+    },
+    {
+     "w": "peach",
+     "m": true,
+     "first": "p",
+     "ko": "복숭아",
+     "alts": [],
+     "rivals": [
+      "beach",
+      "reach",
+      "teach"
+     ]
+    },
+    {
+     "w": "pencil",
+     "m": true,
+     "first": "p",
+     "ko": "연필",
+     "alts": [],
+     "rivals": []
+    },
+    {
+     "w": "pie",
+     "m": true,
+     "first": "p",
+     "ko": "파이",
+     "alts": [
+      "pi"
+     ],
+     "rivals": [
+      "tie",
+      "lie",
+      "die"
+     ]
+    },
+    {
+     "w": "pop",
+     "m": true,
+     "first": "p",
+     "ko": "펑 터지다",
+     "alts": [],
+     "rivals": [
+      "top",
+      "hop",
+      "mop",
+      "cop",
+      "shop"
+     ]
+    },
+    {
+     "w": "pot",
+     "m": true,
+     "first": "p",
+     "ko": "냄비",
+     "alts": [],
+     "rivals": [
+      "hot",
+      "dot",
+      "not",
+      "lot",
+      "got"
+     ]
+    },
+    {
+     "w": "bus",
+     "m": false,
+     "first": "b",
+     "ko": "버스"
+    },
+    {
+     "w": "can",
+     "m": false,
+     "first": "c",
+     "ko": "~할 수 있다"
+    },
+    {
+     "w": "cat",
+     "m": false,
+     "first": "c",
+     "ko": "고양이"
+    },
+    {
+     "w": "mat",
+     "m": false,
+     "first": "m",
+     "ko": "매트"
+    },
+    {
+     "w": "sat",
+     "m": false,
+     "first": "s",
+     "ko": "앉다"
+    },
+    {
+     "w": "see",
+     "m": false,
+     "first": "s",
+     "ko": "보다"
+    },
+    {
+     "w": "sun",
+     "m": false,
+     "first": "s",
+     "ko": "해"
+    },
+    {
+     "w": "ten",
+     "m": false,
+     "first": "t",
+     "ko": "열의"
+    },
+    {
+     "w": "tent",
+     "m": false,
+     "first": "t",
+     "ko": "텐트"
+    },
+    {
+     "w": "tiger",
+     "m": false,
+     "first": "t",
+     "ko": "호랑이"
+    },
+    {
+     "w": "toast",
+     "m": false,
+     "first": "t",
+     "ko": "토스트"
+    },
+    {
+     "w": "tub",
+     "m": false,
+     "first": "t",
+     "ko": "욕조"
+    },
+    {
+     "w": "bat",
+     "m": false,
+     "first": "b",
+     "ko": "야구방망이"
+    },
+    {
+     "w": "hat",
+     "m": false,
+     "first": "h",
+     "ko": "모자"
+    },
+    {
+     "w": "tie",
+     "m": false,
+     "first": "t",
+     "ko": "넥타이"
+    },
+    {
+     "w": "fat",
+     "m": false,
+     "first": "f",
+     "ko": "뚱뚱한"
+    },
+    {
+     "w": "doll",
+     "m": false,
+     "first": "d",
+     "ko": "인형"
+    },
+    {
+     "w": "egg",
+     "m": false,
+     "first": "e",
+     "ko": "알"
+    },
+    {
+     "w": "feet",
+     "m": false,
+     "first": "f",
+     "ko": "발"
+    },
+    {
+     "w": "fox",
+     "m": false,
+     "first": "f",
+     "ko": "여우"
+    },
+    {
+     "w": "gate",
+     "m": false,
+     "first": "g",
+     "ko": "출입구"
+    },
+    {
+     "w": "gift",
+     "m": false,
+     "first": "g",
+     "ko": "선물"
+    },
+    {
+     "w": "heart",
+     "m": false,
+     "first": "h",
+     "ko": "하트 (모양)"
+    },
+    {
+     "w": "kite",
+     "m": false,
+     "first": "k",
+     "ko": "연"
+    },
+    {
+     "w": "lid",
+     "m": false,
+     "first": "l",
+     "ko": "뚜껑"
+    },
+    {
+     "w": "mail",
+     "m": false,
+     "first": "m",
+     "ko": "우편물"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "tb_id": "FP.K.U2L1",
+   "sound": "n",
+   "label": "Nn",
+   "letters": "Nn",
+   "kind": "consonant",
+   "words": [
+    {
+     "w": "nail",
+     "m": true,
+     "first": "n",
+     "ko": "못",
+     "alts": [],
+     "rivals": [
+      "mail",
+      "tail",
+      "sail",
+      "rail",
+      "pail"
+     ]
+    },
+    {
+     "w": "nap",
+     "m": true,
+     "first": "n",
+     "ko": "낮잠",
+     "alts": [],
+     "rivals": [
+      "map",
+      "cap",
+      "tap",
+      "lap",
+      "gap"
+     ]
+    },
+    {
+     "w": "nest",
+     "m": true,
+     "first": "n",
+     "ko": "둥지",
+     "alts": [],
+     "rivals": [
+      "best",
+      "rest",
+      "vest",
+      "west",
+      "test"
+     ]
+    },
+    {
+     "w": "net",
+     "m": true,
+     "first": "n",
+     "ko": "그물",
+     "alts": [],
+     "rivals": [
+      "wet",
+      "pet",
+      "jet",
+      "get",
+      "let",
+      "set",
+      "met"
+     ]
+    },
+    {
+     "w": "nose",
+     "m": true,
+     "first": "n",
+     "ko": "코",
+     "alts": [
+      "knows"
+     ],
+     "rivals": [
+      "rose",
+      "hose",
+      "toes",
+      "goes"
+     ]
+    },
+    {
+     "w": "nut",
+     "m": true,
+     "first": "n",
+     "ko": "견과",
+     "alts": [],
+     "rivals": [
+      "cut",
+      "hut",
+      "but",
+      "shut"
+     ]
+    },
+    {
+     "w": "apple",
+     "m": false,
+     "first": "a",
+     "ko": "사과"
+    },
+    {
+     "w": "cat",
+     "m": false,
+     "first": "c",
+     "ko": "고양이"
+    },
+    {
+     "w": "map",
+     "m": false,
+     "first": "m",
+     "ko": "지도"
+    },
+    {
+     "w": "mat",
+     "m": false,
+     "first": "m",
+     "ko": "매트"
+    },
+    {
+     "w": "mice",
+     "m": false,
+     "first": "m",
+     "ko": "쥐"
+    },
+    {
+     "w": "mitt",
+     "m": false,
+     "first": "m",
+     "ko": "야구 글러브"
+    },
+    {
+     "w": "pat",
+     "m": false,
+     "first": "p",
+     "ko": "쓰다듬다"
+    },
+    {
+     "w": "pie",
+     "m": false,
+     "first": "p",
+     "ko": "파이"
+    },
+    {
+     "w": "pot",
+     "m": false,
+     "first": "p",
+     "ko": "냄비"
+    },
+    {
+     "w": "sat",
+     "m": false,
+     "first": "s",
+     "ko": "앉다"
+    },
+    {
+     "w": "see",
+     "m": false,
+     "first": "s",
+     "ko": "보다"
+    },
+    {
+     "w": "tap",
+     "m": false,
+     "first": "t",
+     "ko": "두드리다"
+    },
+    {
+     "w": "mail",
+     "m": false,
+     "first": "m",
+     "ko": "우편물"
+    },
+    {
+     "w": "cap",
+     "m": false,
+     "first": "c",
+     "ko": "(챙 달린) 모자"
+    },
+    {
+     "w": "tail",
+     "m": false,
+     "first": "t",
+     "ko": "꼬리"
+    },
+    {
+     "w": "lap",
+     "m": false,
+     "first": "l",
+     "ko": "무릎"
+    },
+    {
+     "w": "cut",
+     "m": false,
+     "first": "c",
+     "ko": "자르다"
+    },
+    {
+     "w": "wet",
+     "m": false,
+     "first": "w",
+     "ko": "젖은"
+    },
+    {
+     "w": "doll",
+     "m": false,
+     "first": "d",
+     "ko": "인형"
+    },
+    {
+     "w": "egg",
+     "m": false,
+     "first": "e",
+     "ko": "알"
+    },
+    {
+     "w": "feet",
+     "m": false,
+     "first": "f",
+     "ko": "발"
+    },
+    {
+     "w": "fox",
+     "m": false,
+     "first": "f",
+     "ko": "여우"
+    },
+    {
+     "w": "gate",
+     "m": false,
+     "first": "g",
+     "ko": "출입구"
+    },
+    {
+     "w": "gift",
+     "m": false,
+     "first": "g",
+     "ko": "선물"
+    },
+    {
+     "w": "heart",
+     "m": false,
+     "first": "h",
+     "ko": "하트 (모양)"
+    },
+    {
+     "w": "kite",
+     "m": false,
+     "first": "k",
+     "ko": "연"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "tb_id": "FP.K.U2L2",
+   "sound": "i",
+   "label": "Short i",
+   "letters": "Ii",
+   "kind": "vowel",
+   "words": [
+    {
+     "w": "big",
+     "m": true,
+     "first": "b",
+     "ko": "큰",
+     "alts": [],
+     "rivals": [
+      "bag",
+      "bug",
+      "beg"
+     ],
+     "mark": 1
+    },
+    {
+     "w": "fin",
+     "m": true,
+     "first": "f",
+     "ko": "지느러미",
+     "alts": [],
+     "rivals": [
+      "fan",
+      "fun"
+     ],
+     "mark": 1
+    },
+    {
+     "w": "fish",
+     "m": true,
+     "first": "f",
+     "ko": "물고기",
+     "alts": [],
+     "rivals": [],
+     "mark": 1
+    },
+    {
+     "w": "hit",
+     "m": true,
+     "first": "h",
+     "ko": "치다",
+     "alts": [],
+     "rivals": [
+      "hat",
+      "hot",
+      "hut"
+     ],
+     "mark": 1
+    },
+    {
+     "w": "inch",
+     "m": true,
+     "first": "i",
+     "ko": "인치",
+     "alts": [],
+     "rivals": []
+    },
+    {
+     "w": "ink",
+     "m": true,
+     "first": "i",
+     "ko": "잉크",
+     "alts": [],
+     "rivals": []
+    },
+    {
+     "w": "lip",
+     "m": true,
+     "first": "l",
+     "ko": "입술",
+     "alts": [],
+     "rivals": [
+      "lap"
+     ],
+     "mark": 1
+    },
+    {
+     "w": "pin",
+     "m": true,
+     "first": "p",
+     "ko": "핀",
+     "alts": [],
+     "rivals": [
+      "pan",
+      "pen"
+     ],
+     "mark": 1
+    },
+    {
+     "w": "sit",
+     "m": true,
+     "first": "s",
+     "ko": "앉다",
+     "alts": [],
+     "rivals": [
+      "sat",
+      "set"
+     ],
+     "mark": 1
+    },
+    {
+     "w": "tip",
+     "m": true,
+     "first": "t",
+     "ko": "조언",
+     "alts": [],
+     "rivals": [
+      "tap",
+      "top"
+     ],
+     "mark": 1
+    },
+    {
+     "w": "ant",
+     "m": false,
+     "first": "a",
+     "ko": "개미"
+    },
+    {
+     "w": "apple",
+     "m": false,
+     "first": "a",
+     "ko": "사과"
+    },
+    {
+     "w": "can",
+     "m": false,
+     "first": "c",
+     "ko": "~할 수 있다",
+     "mark": 1
+    },
+    {
+     "w": "dog",
+     "m": false,
+     "first": "d",
+     "ko": "개",
+     "mark": 1
+    },
+    {
+     "w": "fan",
+     "m": false,
+     "first": "f",
+     "ko": "부채(선풍기)",
+     "mark": 1
+    },
+    {
+     "w": "flower",
+     "m": false,
+     "first": "f",
+     "ko": "꽃",
+     "mark": 2
+    },
+    {
+     "w": "hat",
+     "m": false,
+     "first": "h",
+     "ko": "모자",
+     "mark": 1
+    },
+    {
+     "w": "lap",
+     "m": false,
+     "first": "l",
+     "ko": "무릎",
+     "mark": 1
+    },
+    {
+     "w": "man",
+     "m": false,
+     "first": "m",
+     "ko": "남자",
+     "mark": 1
+    },
+    {
+     "w": "map",
+     "m": false,
+     "first": "m",
+     "ko": "지도",
+     "mark": 1
+    },
+    {
+     "w": "mat",
+     "m": false,
+     "first": "m",
+     "ko": "매트",
+     "mark": 1
+    },
+    {
+     "w": "pan",
+     "m": false,
+     "first": "p",
+     "ko": "팬",
+     "mark": 1
+    },
+    {
+     "w": "pat",
+     "m": false,
+     "first": "p",
+     "ko": "쓰다듬다",
+     "mark": 1
+    },
+    {
+     "w": "sat",
+     "m": false,
+     "first": "s",
+     "ko": "앉다",
+     "mark": 1
+    },
+    {
+     "w": "see",
+     "m": false,
+     "first": "s",
+     "ko": "보다",
+     "mark": 1
+    },
+    {
+     "w": "tap",
+     "m": false,
+     "first": "t",
+     "ko": "두드리다",
+     "mark": 1
+    },
+    {
+     "w": "tree",
+     "m": false,
+     "first": "t",
+     "ko": "나무",
+     "mark": 2
+    },
+    {
+     "w": "bag",
+     "m": false,
+     "first": "b",
+     "ko": "봉투",
+     "mark": 1
+    },
+    {
+     "w": "top",
+     "m": false,
+     "first": "t",
+     "ko": "팽이",
+     "mark": 1
+    },
+    {
+     "w": "doll",
+     "m": false,
+     "first": "d",
+     "ko": "인형",
+     "mark": 1
+    },
+    {
+     "w": "egg",
+     "m": false,
+     "first": "e",
+     "ko": "알"
+    },
+    {
+     "w": "feet",
+     "m": false,
+     "first": "f",
+     "ko": "발",
+     "mark": 1
+    },
+    {
+     "w": "fox",
+     "m": false,
+     "first": "f",
+     "ko": "여우",
+     "mark": 1
+    },
+    {
+     "w": "gate",
+     "m": false,
+     "first": "g",
+     "ko": "출입구",
+     "mark": 1
+    },
+    {
+     "w": "heart",
+     "m": false,
+     "first": "h",
+     "ko": "하트 (모양)",
+     "mark": 1
+    },
+    {
+     "w": "mask",
+     "m": false,
+     "first": "m",
+     "ko": "가면",
+     "mark": 1
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "tb_id": "FP.K.U2L3",
+   "sound": "c",
+   "label": "Cc",
+   "letters": "Cc",
+   "kind": "consonant",
+   "words": [
+    {
+     "w": "cake",
+     "m": true,
+     "first": "c",
+     "ko": "케이크",
+     "alts": [],
+     "rivals": [
+      "bake",
+      "lake",
+      "make",
+      "rake",
+      "take",
+      "wake",
+      "snake"
+     ]
+    },
+    {
+     "w": "can",
+     "m": true,
+     "first": "c",
+     "ko": "깡통",
+     "alts": [],
+     "rivals": [
+      "man",
+      "fan",
+      "pan",
+      "ran",
+      "tan",
+      "van"
+     ]
+    },
+    {
+     "w": "cap",
+     "m": true,
+     "first": "c",
+     "ko": "(챙 달린) 모자",
+     "alts": [],
+     "rivals": [
+      "map",
+      "tap",
+      "lap",
+      "nap",
+      "gap"
+     ]
+    },
+    {
+     "w": "car",
+     "m": true,
+     "first": "c",
+     "ko": "자동차",
+     "alts": [],
+     "rivals": [
+      "far",
+      "jar",
+      "star",
+      "bar"
+     ]
+    },
+    {
+     "w": "cat",
+     "m": true,
+     "first": "c",
+     "ko": "고양이",
+     "alts": [],
+     "rivals": [
+      "bat",
+      "fat",
+      "hat",
+      "mat",
+      "pat",
+      "rat",
+      "sat"
+     ]
+    },
+    {
+     "w": "comb",
+     "m": true,
+     "first": "c",
+     "ko": "빗",
+     "alts": [],
+     "rivals": [
+      "home",
+      "foam"
+     ]
+    },
+    {
+     "w": "cook",
+     "m": true,
+     "first": "c",
+     "ko": "요리사",
+     "alts": [],
+     "rivals": [
+      "book",
+      "look",
+      "hook",
+      "took"
+     ]
+    },
+    {
+     "w": "cow",
+     "m": true,
+     "first": "c",
+     "ko": "소",
+     "alts": [],
+     "rivals": [
+      "how",
+      "now",
+      "wow",
+      "bow"
+     ]
+    },
+    {
+     "w": "cup",
+     "m": true,
+     "first": "c",
+     "ko": "컵",
+     "alts": [],
+     "rivals": [
+      "pup",
+      "up"
+     ]
+    },
+    {
+     "w": "cut",
+     "m": true,
+     "first": "c",
+     "ko": "자르다",
+     "alts": [],
+     "rivals": [
+      "nut",
+      "hut",
+      "but",
+      "shut"
+     ]
+    },
+    {
+     "w": "big",
+     "m": false,
+     "first": "b",
+     "ko": "큰"
+    },
+    {
+     "w": "brown",
+     "m": false,
+     "first": "b",
+     "ko": "갈색의"
+    },
+    {
+     "w": "gray",
+     "m": false,
+     "first": "g",
+     "ko": "회색의"
+    },
+    {
+     "w": "man",
+     "m": false,
+     "first": "m",
+     "ko": "남자"
+    },
+    {
+     "w": "map",
+     "m": false,
+     "first": "m",
+     "ko": "지도"
+    },
+    {
+     "w": "mat",
+     "m": false,
+     "first": "m",
+     "ko": "매트"
+    },
+    {
+     "w": "nine",
+     "m": false,
+     "first": "n",
+     "ko": "아홉의"
+    },
+    {
+     "w": "paint",
+     "m": false,
+     "first": "p",
+     "ko": "물감"
+    },
+    {
+     "w": "pie",
+     "m": false,
+     "first": "p",
+     "ko": "파이"
+    },
+    {
+     "w": "pin",
+     "m": false,
+     "first": "p",
+     "ko": "핀"
+    },
+    {
+     "w": "sat",
+     "m": false,
+     "first": "s",
+     "ko": "앉다"
+    },
+    {
+     "w": "seed",
+     "m": false,
+     "first": "s",
+     "ko": "씨앗"
+    },
+    {
+     "w": "sit",
+     "m": false,
+     "first": "s",
+     "ko": "앉다"
+    },
+    {
+     "w": "tap",
+     "m": false,
+     "first": "t",
+     "ko": "두드리다"
+    },
+    {
+     "w": "top",
+     "m": false,
+     "first": "t",
+     "ko": "팽이"
+    },
+    {
+     "w": "bat",
+     "m": false,
+     "first": "b",
+     "ko": "야구방망이"
+    },
+    {
+     "w": "fan",
+     "m": false,
+     "first": "f",
+     "ko": "부채(선풍기)"
+    },
+    {
+     "w": "hat",
+     "m": false,
+     "first": "h",
+     "ko": "모자"
+    },
+    {
+     "w": "pan",
+     "m": false,
+     "first": "p",
+     "ko": "팬"
+    },
+    {
+     "w": "van",
+     "m": false,
+     "first": "v",
+     "ko": "밴"
+    },
+    {
+     "w": "pat",
+     "m": false,
+     "first": "p",
+     "ko": "쓰다듬다"
+    },
+    {
+     "w": "nap",
+     "m": false,
+     "first": "n",
+     "ko": "낮잠"
+    },
+    {
+     "w": "nut",
+     "m": false,
+     "first": "n",
+     "ko": "견과"
+    },
+    {
+     "w": "tan",
+     "m": false,
+     "first": "t",
+     "ko": "황갈색의"
+    },
+    {
+     "w": "lap",
+     "m": false,
+     "first": "l",
+     "ko": "무릎"
+    },
+    {
+     "w": "fat",
+     "m": false,
+     "first": "f",
+     "ko": "뚱뚱한"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "tb_id": "FP.K.U2L4",
+   "sound": "f",
+   "label": "Ff",
+   "letters": "Ff",
+   "kind": "consonant",
+   "words": [
+    {
+     "w": "fan",
+     "m": true,
+     "first": "f",
+     "ko": "부채(선풍기)",
+     "alts": [],
+     "rivals": [
+      "can",
+      "man",
+      "pan",
+      "ran",
+      "tan",
+      "van"
+     ]
+    },
+    {
+     "w": "fat",
+     "m": true,
+     "first": "f",
+     "ko": "뚱뚱한",
+     "alts": [],
+     "rivals": [
+      "bat",
+      "cat",
+      "hat",
+      "mat",
+      "pat",
+      "rat",
+      "sat"
+     ]
+    },
+    {
+     "w": "feather",
+     "m": true,
+     "first": "f",
+     "ko": "깃털",
+     "alts": [],
+     "rivals": [
+      "weather",
+      "leather"
+     ]
+    },
+    {
+     "w": "fin",
+     "m": true,
+     "first": "f",
+     "ko": "지느러미",
+     "alts": [],
+     "rivals": [
+      "pin",
+      "win",
+      "tin",
+      "bin",
+      "thin",
+      "chin"
+     ]
+    },
+    {
+     "w": "fish",
+     "m": true,
+     "first": "f",
+     "ko": "물고기",
+     "alts": [],
+     "rivals": [
+      "dish",
+      "wish"
+     ]
+    },
+    {
+     "w": "fit",
+     "m": true,
+     "first": "f",
+     "ko": "들어가다",
+     "alts": [],
+     "rivals": [
+      "bit",
+      "hit",
+      "kit",
+      "sit",
+      "pit"
+     ]
+    },
+    {
+     "w": "foot",
+     "m": true,
+     "first": "f",
+     "ko": "발",
+     "alts": [],
+     "rivals": [
+      "put"
+     ]
+    },
+    {
+     "w": "fork",
+     "m": true,
+     "first": "f",
+     "ko": "포크",
+     "alts": [],
+     "rivals": [
+      "pork",
+      "cork"
+     ]
+    },
+    {
+     "w": "big",
+     "m": false,
+     "first": "b",
+     "ko": "큰"
+    },
+    {
+     "w": "boot",
+     "m": false,
+     "first": "b",
+     "ko": "부츠"
+    },
+    {
+     "w": "can",
+     "m": false,
+     "first": "c",
+     "ko": "~할 수 있다"
+    },
+    {
+     "w": "cat",
+     "m": false,
+     "first": "c",
+     "ko": "고양이"
+    },
+    {
+     "w": "cow",
+     "m": false,
+     "first": "c",
+     "ko": "소"
+    },
+    {
+     "w": "elephant",
+     "m": false,
+     "first": "e",
+     "ko": "코끼리"
+    },
+    {
+     "w": "man",
+     "m": false,
+     "first": "m",
+     "ko": "남자"
+    },
+    {
+     "w": "mat",
+     "m": false,
+     "first": "m",
+     "ko": "매트"
+    },
+    {
+     "w": "pan",
+     "m": false,
+     "first": "p",
+     "ko": "팬"
+    },
+    {
+     "w": "pin",
+     "m": false,
+     "first": "p",
+     "ko": "핀"
+    },
+    {
+     "w": "sat",
+     "m": false,
+     "first": "s",
+     "ko": "앉다"
+    },
+    {
+     "w": "see",
+     "m": false,
+     "first": "s",
+     "ko": "보다"
+    },
+    {
+     "w": "sit",
+     "m": false,
+     "first": "s",
+     "ko": "앉다"
+    },
+    {
+     "w": "sock",
+     "m": false,
+     "first": "s",
+     "ko": "양말"
+    },
+    {
+     "w": "toe",
+     "m": false,
+     "first": "t",
+     "ko": "발가락"
+    },
+    {
+     "w": "tooth",
+     "m": false,
+     "first": "t",
+     "ko": "이"
+    },
+    {
+     "w": "toy",
+     "m": false,
+     "first": "t",
+     "ko": "장난감"
+    },
+    {
+     "w": "tub",
+     "m": false,
+     "first": "t",
+     "ko": "욕조"
+    },
+    {
+     "w": "bat",
+     "m": false,
+     "first": "b",
+     "ko": "야구방망이"
+    },
+    {
+     "w": "hat",
+     "m": false,
+     "first": "h",
+     "ko": "모자"
+    },
+    {
+     "w": "van",
+     "m": false,
+     "first": "v",
+     "ko": "밴"
+    },
+    {
+     "w": "pat",
+     "m": false,
+     "first": "p",
+     "ko": "쓰다듬다"
+    },
+    {
+     "w": "tan",
+     "m": false,
+     "first": "t",
+     "ko": "황갈색의"
+    },
+    {
+     "w": "hit",
+     "m": false,
+     "first": "h",
+     "ko": "치다"
+    },
+    {
+     "w": "doll",
+     "m": false,
+     "first": "d",
+     "ko": "인형"
+    },
+    {
+     "w": "egg",
+     "m": false,
+     "first": "e",
+     "ko": "알"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "tb_id": "FP.K.U2L5",
+   "sound": "d",
+   "label": "Dd",
+   "letters": "Dd",
+   "kind": "consonant",
+   "words": [
+    {
+     "w": "dad",
+     "m": true,
+     "first": "d",
+     "ko": "아빠",
+     "alts": [],
+     "rivals": [
+      "bad",
+      "sad",
+      "mad",
+      "had",
+      "pad"
+     ]
+    },
+    {
+     "w": "desk",
+     "m": true,
+     "first": "d",
+     "ko": "책상",
+     "alts": [],
+     "rivals": []
+    },
+    {
+     "w": "dig",
+     "m": true,
+     "first": "d",
+     "ko": "파다",
+     "alts": [],
+     "rivals": [
+      "big",
+      "pig",
+      "wig",
+      "fig"
+     ]
+    },
+    {
+     "w": "dip",
+     "m": true,
+     "first": "d",
+     "ko": "담그다",
+     "alts": [],
+     "rivals": [
+      "tip",
+      "hip",
+      "lip",
+      "sip",
+      "zip",
+      "ship"
+     ]
+    },
+    {
+     "w": "dog",
+     "m": true,
+     "first": "d",
+     "ko": "개",
+     "alts": [],
+     "rivals": [
+      "log",
+      "fog",
+      "frog",
+      "hog",
+      "jog"
+     ]
+    },
+    {
+     "w": "doll",
+     "m": true,
+     "first": "d",
+     "ko": "인형",
+     "alts": [],
+     "rivals": []
+    },
+    {
+     "w": "door",
+     "m": true,
+     "first": "d",
+     "ko": "문",
+     "alts": [],
+     "rivals": [
+      "floor",
+      "more",
+      "four",
+      "poor"
+     ]
+    },
+    {
+     "w": "dry",
+     "m": true,
+     "first": "d",
+     "ko": "마른",
+     "alts": [],
+     "rivals": [
+      "try",
+      "cry",
+      "fry"
+     ]
+    },
+    {
+     "w": "duck",
+     "m": true,
+     "first": "d",
+     "ko": "오리",
+     "alts": [],
+     "rivals": [
+      "luck",
+      "truck",
+      "tuck"
+     ]
+    },
+    {
+     "w": "cap",
+     "m": false,
+     "first": "c",
+     "ko": "(챙 달린) 모자"
+    },
+    {
+     "w": "cat",
+     "m": false,
+     "first": "c",
+     "ko": "고양이"
+    },
+    {
+     "w": "fat",
+     "m": false,
+     "first": "f",
+     "ko": "뚱뚱한"
+    },
+    {
+     "w": "fish",
+     "m": false,
+     "first": "f",
+     "ko": "물고기"
+    },
+    {
+     "w": "happy",
+     "m": false,
+     "first": "h",
+     "ko": "행복한"
+    },
+    {
+     "w": "man",
+     "m": false,
+     "first": "m",
+     "ko": "남자"
+    },
+    {
+     "w": "map",
+     "m": false,
+     "first": "m",
+     "ko": "지도"
+    },
+    {
+     "w": "pin",
+     "m": false,
+     "first": "p",
+     "ko": "핀"
+    },
+    {
+     "w": "pot",
+     "m": false,
+     "first": "p",
+     "ko": "냄비"
+    },
+    {
+     "w": "sat",
+     "m": false,
+     "first": "s",
+     "ko": "앉다"
+    },
+    {
+     "w": "table",
+     "m": false,
+     "first": "t",
+     "ko": "탁자"
+    },
+    {
+     "w": "tan",
+     "m": false,
+     "first": "t",
+     "ko": "황갈색의"
+    },
+    {
+     "w": "tap",
+     "m": false,
+     "first": "t",
+     "ko": "두드리다"
+    },
+    {
+     "w": "tent",
+     "m": false,
+     "first": "t",
+     "ko": "텐트"
+    },
+    {
+     "w": "top",
+     "m": false,
+     "first": "t",
+     "ko": "팽이"
+    },
+    {
+     "w": "turtle",
+     "m": false,
+     "first": "t",
+     "ko": "거북"
+    },
+    {
+     "w": "wet",
+     "m": false,
+     "first": "w",
+     "ko": "젖은"
+    },
+    {
+     "w": "log",
+     "m": false,
+     "first": "l",
+     "ko": "통나무"
+    },
+    {
+     "w": "sip",
+     "m": false,
+     "first": "s",
+     "ko": "홀짝이다"
+    },
+    {
+     "w": "big",
+     "m": false,
+     "first": "b",
+     "ko": "큰"
+    },
+    {
+     "w": "lip",
+     "m": false,
+     "first": "l",
+     "ko": "입술"
+    },
+    {
+     "w": "tip",
+     "m": false,
+     "first": "t",
+     "ko": "조언"
+    },
+    {
+     "w": "egg",
+     "m": false,
+     "first": "e",
+     "ko": "알"
+    },
+    {
+     "w": "feet",
+     "m": false,
+     "first": "f",
+     "ko": "발"
+    },
+    {
+     "w": "fox",
+     "m": false,
+     "first": "f",
+     "ko": "여우"
+    },
+    {
+     "w": "gate",
+     "m": false,
+     "first": "g",
+     "ko": "출입구"
+    }
+   ]
   }
  ]
 }

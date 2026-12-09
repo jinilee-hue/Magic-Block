@@ -1,8 +1,11 @@
-"""Word clips and the /m/ sound from the lesson pack (phonics-kit rule 2026-11-19: content = the lesson pack).
+"""Word clips and the letter sounds from the lesson packs (phonics-kit rule 2026-11-19: content = the lesson pack).
 
-Every word of src/data/words.json that the pack FP.K.U1L1 has an audio file for (its official MP3s; mirror, mitt,
-mushroom, match are the pack's own WAV takes) replaces the fox's company-TTS clip w:<word>; the pack's /m/ replaces s:m.
-Writes public/voice/w_<word>.mp3, s_m.mp3 and their [file, start, gain, dur] in src/data/voice.json — nothing else.
+Every word of src/data/words.json (all ten lessons) that a lesson pack has an official recording for replaces the fox's
+TTS clip w:<word> — the packs in lesson order, so Lesson 1's words keep FP.K.U1L1's takes (mirror, mitt, mushroom, match
+are its own WAV takes); a word the pack only has in a sentence ("cuts" → cut) comes through phonics-kit lessons.py, which
+names it after its picture + recording. Each pack's letter sound (phonemes/<x>.mp3: m a s t p n i c f d — the official
+음가, user 2026-12-08) replaces s:<x>.
+Writes public/voice/w_<word>.mp3, s_<x>.mp3 and their [file, start, gain, dur] in src/data/voice.json — nothing else.
 build_voice.py runs this at its end (so a full rebuild keeps the pack's clips); run it alone after a pack update:
   uv run --with numpy python tools/pack_voice.py
 Then: uv run python tools/build_mouth_cues.py  (the fox's mouth for the new clips)
@@ -21,6 +24,7 @@ OUT = ROOT / 'public' / 'voice'
 JSON_OUT = ROOT / 'src' / 'data' / 'voice.json'
 sys.path.insert(0, str(pathlib.Path.home() / 'Documents/Jini/2026/Phonics/phonics-kit/tools'))
 import lessonpack  # noqa: E402
+import lessons  # noqa: E402
 
 TB = 'FP.K.U1L1'
 SR = 24000
@@ -56,23 +60,49 @@ def trim(src, dst, target_db=-18, floor_db=-40):
     return [round(start, 3), round(float(g), 3), round(len(y) / SR - start, 3)]
 
 
+def all_words():
+    """every block word of the ten lessons (words.json: Lesson 1 = `words`, Lessons 2-10 in `lessons`)"""
+    wd = json.loads((ROOT / 'src/data/words.json').read_text())
+    return list(dict.fromkeys(w['w'] for w in wd['words'] + [w for L in wd.get('lessons', []) for w in L.get('words', [])]))
+
+
+def sources():
+    """word → (tb_id, official recording), the packs in lesson order (L1 first); and the packs' letter sounds"""
+    by, sounds, packs = {}, [], []
+    for n in lessons.ALL:
+        L = lessons.lesson(n)
+        pk = lessonpack.load(L['pack'])
+        packs.append(pk)
+        for e in pk['words'].values():
+            if e['audio_src'] == 'pack':
+                by.setdefault(e['w'].lower(), (pk['tb_id'], e['audio']))
+        for e in L['targets'] + L['others']:     # cut ← "cuts" (lessons.py names it after its files)
+            by.setdefault(e['w'].lower(), (pk['tb_id'], e['audio']))
+        if pk['sound'] and pk['sound']['audio']:
+            sounds.append((pk['tb_id'], pk['sound']['text'], pk['sound']['audio']))
+    return by, sounds, packs
+
+
 def apply(log=print):
-    pk = lessonpack.load(lessonpack.pack_dir(TB))
-    words = [w['w'] for w in json.loads((ROOT / 'src/data/words.json').read_text())['words']]
+    by, sounds, packs = sources()
     voice = json.loads(JSON_OUT.read_text(encoding='utf-8'))
-    clips, done = voice['clips'], []
-    for w in words:
-        e = pk['words'].get(w)
-        if not e or e['audio_src'] != 'pack':
+    clips, done = voice['clips'], {}
+    for w in all_words():
+        if w not in by:
             continue
+        tb, audio = by[w]
         dst = OUT / f'w_{fname(w)}.mp3'
-        clips[f'w:{w}'] = [dst.name, *trim(e['audio'], dst)]
-        done.append(w)
-    snd = pk['sound']
-    clips[f"s:{snd['text']}"] = [f"s_{snd['text']}.mp3", *trim(snd['audio'], OUT / f"s_{snd['text']}.mp3")]
-    voice['pack'] = {'tb_id': pk['tb_id'], 'resource_version': pk['resource_version'], 'words': done, 'sounds': [snd['text']]}
+        clips[f'w:{w}'] = [dst.name, *trim(audio, dst)]
+        done.setdefault(tb, []).append(w)
+    for tb, x, audio in sounds:
+        clips[f's:{x}'] = [f's_{x}.mp3', *trim(audio, OUT / f's_{x}.mp3')]
+    pk = packs[0]
+    voice['pack'] = {'tb_id': pk['tb_id'], 'resource_version': pk['resource_version'], 'words': done.get(TB, []), 'sounds': [pk['sound']['text']]}
+    voice['packs'] = [{'tb_id': p['tb_id'], 'resource_version': p['resource_version'], 'words': done.get(p['tb_id'], []),
+                       'sound': p['sound']['text']} for p in packs]
     JSON_OUT.write_text(json.dumps(voice, indent=0, ensure_ascii=False), encoding='utf-8')
-    log(f"{TB} pack audio: {len(done)} words ({', '.join(done)}) + /{snd['text']}/")
+    log(f"pack audio: {sum(len(v) for v in done.values())} words ({', '.join(f'{k} {len(v)}' for k, v in done.items())}) + "
+        f"/{'/ /'.join(x for _, x, _ in sounds)}/")
     return done
 
 

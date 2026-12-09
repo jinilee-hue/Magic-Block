@@ -7,6 +7,13 @@
 
 ## 게임 규칙
 - 단어(2026-11-22 사용자: 레슨팩으로 구성, 다른 단어엔 m을 섞지 않음): m단어 = lesson pack FP.K.U1L1의 18개(mail man map mask mat match meat mice milk mirror mitt monkey moon mop mouse mouth mug mushroom), 다른 단어 = **m이 어디에도 없는** 단어 26개 — 레슨팩의 m 없는 단어 9개(lid egg doll heart gate fox gift kite ten, 음성도 레슨팩) + m단어와 운이 같은 Unit 1 단어 15개(pan/man, cap/map, cat/mat …) + sun, dog(`tools/build_words.py` → `src/data/words.json`).
+- 레슨 1-10(2026-12-08, 사용자: "lesson10까지는 이어서 할수 있게 … 이미지 및 음가는 콘스텔라에서"): 레슨 2-10은 Constella 레슨팩
+  (`공통자료/<tb_id>-lesson-pack`, phonics-kit `tools/lessons.py`)에서 — 그 레슨 소리의 단어(그림+공식 녹음 있는 것)가 빼야 할 블럭
+  (코드의 `m` = '이 레슨 소리'), 다른 단어 26개 = 레슨팩의 다른 단어 + 10개 레슨팩의 그림·녹음 있는 단어(운 맞는 짝 먼저, 그다음 앞 레슨
+  단어). 레슨 1처럼 다른 단어엔 그 레슨 글자가 어디에도 없음(c 레슨은 k도). 단어 음성 = 레슨팩 공식 녹음, 낱소리 = 각 레슨팩
+  phonemes/<글자>.mp3. 단어가 적은 레슨(5 p 7개, 6 n 6개, 9 f 8개)은 한 탑에 한 단어가 최대 두 번 — m블럭 수 = min(레벨의 수, 단어 수×2).
+  단모음 레슨(2 a, 7 i)은 첫소리가 아니라 '이 소리가 들어 있는' 블럭: 여우 대사가 "Find a block with this sound!" + /a/,
+  틀린 블럭엔 "It doesn't have this sound." + /a/, 블럭 끝면·틀린 블럭 팝업은 첫 글자 대신 모음을 보여 줌.
 - 한 판 30블럭(10층×3) = m단어 14개 + 다른 단어 16개. m단어는 기기마다 섞어 둔 순서에서 판마다 다음 14개를 씁니다 → 연달아 두 판이면 18개가 다 나옵니다.
 - m블럭을 고르면: 블럭이 빠지며 끝에서 금빛 별이 반짝임(첫 화면 반짝임과 같은 것) → 크게 떠오름 → 블럭이 돌면서 그림 카드로 바뀌고, 그 뒤로 Word Mashup 정답 카드처럼 사탕색 줄기·도는 별·반짝이가 터짐(`src/game/cheer.ts`) → 여우가 "Now say the word." 하고 단어를 읽어 줌 → 아이가 따라 읽음(마이크) → 맞으면 카드가 다시 블럭으로 돌아 내 플레이어 카드로 날아가 쌓임 → 친구 차례. 그림 카드를 누르면 다시 들려줍니다.
 - 블럭은 맞게 읽었다고 판정된 때만 내 것이 됩니다. 그 밖(JUMP, 틀린 시도 2번, 침묵, 판정 불가)은 아무도 못 갖고, 카드가 블럭으로 돌아간 뒤 그 자리에서 작아지며 사라지고 친구 차례(아래 '설명 SKIP · 말하기 차례').
@@ -16,8 +23,9 @@
   - 버튼은 아래 가운데 **원위치** 하나뿐(좌우 돌리기 버튼 없음).
   - 한동안 아무도 탑을 안 만지면: 테이블 위 탑 둘레에 흰 화살표 고리가 돌고, 할리갈리 손가락이 고리 앞을 따라 끌어 보여 줌(`src/game/spinhint.ts`). 첫 판 안내 때도 나옴.
   - 한동안 아무도 블럭을 안 고르면: 여우가 가리키며 화면 가운데에 가까운 m블럭 하나에 노란 고리가 깜박임. 고리는 블럭에서 **보이는 부분** 둘레를 다른 블럭들 위에 그려서, 블럭 사이에 낀 블럭도 잘 보임(`src/game/hintring.ts`).
-- 레벨(2026-11-22, phonics-kit '공통 규칙: 레벨', `src/game/levels.ts`): 고르지 않음. START는 이 기기에 저장된 레벨(`pj.level.v1` {level, poor}, 두 사람 공용)부터.
-  탑이 안 무너지고 뽑은 m블럭의 70% 이상을 맞게 읽으면 다음 판 +1(결과에 LEVEL UP!), 무너지거나 40% 미만인 판이 두 번 이어지면 −1, 그 밖에는 같은 레벨.
+- 레벨(2026-11-22, phonics-kit '공통 규칙: 레벨', `src/game/levels.ts`): 고르지 않음. START는 이 기기에 저장된 레슨·레벨(`pj.level.v1` {lesson, level, poor}, 두 사람 공용; 레슨 없는 예전 저장 = 레슨 1의 그 레벨)부터.
+  탑이 안 무너지고 뽑은 m블럭의 70% 이상을 맞게 읽으면 다음 판 +1(결과에 LEVEL UP!), 레벨 6 다음은 다음 레슨의 레벨 1(결과에 LESSON n),
+  레슨 10 레벨 6에서는 그대로. 무너지거나 40% 미만인 판이 두 번 이어지면 −1(레벨 1 아래로·앞 레슨으로는 안 내려감), 그 밖에는 같은 레벨.
 
   | 레벨 | 층(×3) | m / 다른 단어 | 블럭 끝면 | 운 맞는 함정 | 실수 |
   |---|---|---|---|---|---|
@@ -30,8 +38,8 @@
 
   탑은 원래 10층(30블럭) 밑으로 줄지 않는다(2026-11-23, 사용자: 블럭이 적으면 허전함). 1단계는 m블럭만 적고 나머지는 다른 단어 —
   Unit 1의 다른 레슨(a · s · t · p …) 단어와 레슨팩의 m 없는 단어라 다음 레슨 예습이 된다.
-  로고 아래 LEVEL n(보기만). `?level=N`은 테스트용.
-- 판이 끝나면(결과 화면) 파닉스 공통 진도 `phonics.progress`에 기록(`src/vendor/phonics-progress.js` = phonics-kit 사본, 레벨이 바뀌면 `setLevel`): `PhonicsProgress.played('magic-block', { words, unread, misses, p1, p2, winner, toppled, time })`. 중간에 나간 판은 기록하지 않음.
+  로고 아래 LESSON n · Aa / LEVEL n(보기만). `?lesson=N&step=N`(또는 `?level=N`)은 테스트용.
+- 판이 끝나면(결과 화면) 파닉스 공통 진도 `phonics.progress`에 기록(`src/vendor/phonics-progress.js` = phonics-kit 사본, 레벨이 바뀌면 `setLevel`): `PhonicsProgress.played('magic-block', { words, unread, misses, p1, p2, winner, toppled, level, lesson, time })`. 중간에 나간 판은 기록하지 않음.
 
 ## 설명 SKIP · 말하기 차례 (phonics-kit 공통 규칙, 2026-11-22)
 - 설명 SKIP: 판 시작 때 여우가 게임을 설명하는 동안 아래 가운데에 SKIP. 누르면 여우 말이 바로 끊기고 첫 차례가 시작됨.
