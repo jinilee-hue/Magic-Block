@@ -89,13 +89,15 @@ async function boot() {
   onLang(() => { if (game.state === 'choose' && !isTalking()) void say([game.turn ? 't:turn2' : 't:turn1']); });
   game.test.fake = params.has('fake');
   game.forceM = (params.get('m') ?? '').split(',').filter(Boolean);
-  // ?lesson=N&step=N (tests, a demo; ?level=N = the step, as before the lessons): the next START plays that lesson and
-  // step (a lesson alone starts at its step 1); the game's end moves and saves it as usual
+  // ?lesson=N — a lesson's own link (Constella content per lesson, user 2026-12-10): the step the child reached in THAT
+  // lesson goes on, another lesson's place starts it at step 1. &step=N (tests, a demo; ?level=N = the step, as before the
+  // lessons) sets the step. The next START plays it; the game's end moves and saves it as usual
   const stepQ = params.get('step') ?? params.get('level');
   if (params.has('lesson') || stepQ != null) {
+    const lesson = params.has('lesson') ? clampLesson(Number(params.get('lesson'))) : game.lv.lesson, same = lesson === game.lv.lesson;
     game.lv = {
-      lesson: params.has('lesson') ? clampLesson(Number(params.get('lesson'))) : game.lv.lesson,
-      level: stepQ != null ? Math.min(LEVELS.length, Math.max(1, Number(stepQ) || 1)) : params.has('lesson') ? 1 : game.lv.level,
+      lesson,
+      level: stepQ != null ? Math.min(LEVELS.length, Math.max(1, Number(stepQ) || 1)) : same ? game.lv.level : 1,
       poor: 0,
     };
   }
