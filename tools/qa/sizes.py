@@ -1,6 +1,6 @@
 """Layout check at several screen sizes: game screen (turn) and the read-aloud moment.
 usage: uv run --with playwright python tools/qa/sizes.py [base] [out]
-Prints element boxes that overlap (HUD cards / the fox's speech bubble / fox / tower) and saves shots size_<W>x<H>_{turn,read}.png
+Prints element boxes that overlap (player cards / corner bar, fox / tower) and saves shots size_<W>x<H>_{title,turn,read}.png
 """
 import asyncio
 import json

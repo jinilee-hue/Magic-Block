@@ -1,5 +1,6 @@
 // On-device speech recognition front-end: one worker per page, loaded in the background when a unit opens.
-// Until the model is ready (or if it can't load), read-along falls back to "a voice was heard".
+// It judges when phonics-api can't (apiCheck.ts); while it is still loading game.ts waits up to 8 s, and if it can't
+// load nothing judges: the turn goes on without the block — a voice alone is never a pass (phonics-kit rule 2026-11-22).
 // whisper tiny.en (8-bit) in a worker; a reading is judged by sttCheck.ts (free transcript + forced scores).
 import type { Reading } from './sttCheck.ts';
 export const STT_MODEL = 'onnx-community/whisper-tiny.en';

@@ -30,8 +30,9 @@ async function loadFonts() {
   const faces = [
     new FontFace('Baloo', `url(${base}Baloo2.woff2) format('woff2')`, { weight: '400 800' }),
     new FontFace('ECP', `url(${base}NotoSans_ECP-Bold.ttf) format('truetype')`, { weight: '700' }),
-    // the fox's Korean bubble (core/lang.ts): Jua, cut to the syllables the game uses
-    // (tools/make_ko_font.py); Baloo has no Hangul, so the browser takes these glyphs from here
+    // Hangul in the UI font (the fox's bubble that showed the Korean lines went on 2026-12-02): Jua, cut to the
+    // syllables of core/lang.ts and the Korean lines (tools/make_ko_font.py); Baloo has no Hangul, so the browser takes
+    // these glyphs from here
     new FontFace('Jua', `url(${base}Jua-ko.woff2) format('woff2')`, { weight: '400 900', unicodeRange: 'U+1100-11FF, U+3130-318F, U+AC00-D7A3' }),
   ];
   await Promise.all(faces.map(async (f) => { try { document.fonts.add(await f.load()); } catch (e) { console.warn('font', e); } }));

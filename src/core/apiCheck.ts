@@ -1,10 +1,11 @@
 // The read check on the company phonics-api (phonics-kit, 2026-11-19 rule for every phonics game): with a key on this
 // device (the title's key button), the reading goes once to /v1/speech/analyze (Wav2Vec2 on the company server, the
 // audio is not stored) and PhonicsAPI.judge compares the phonemes it heard with the word and its rivals — the same word
-// with another first sound (words.json). Rivals starting with b are not held against the child, as in sttCheck.ts: a
-// Korean speaker's word-initial m is often half a b — only for m- and p-words (the lip sounds; Lessons 1 and 5): dig/big,
-// bag/big (a short-vowel lesson's rivals keep the b) are real misreadings. null = no answer (no key, offline, busy,
-// timeout) → whisper judges.
+// with another first sound, in the short-vowel lessons with another vowel (words.json) — counting near sounds alike
+// (vendor/phonics-api.js NEAR; 2026-12-09: children's f~s, v~b …). Rivals starting with b are not held against the
+// child, as in sttCheck.ts: a Korean speaker's word-initial m is often half a b — only for m- and p-words (the lip
+// sounds; Lessons 1 and 5): dig/big, bag/big (a short-vowel lesson's rivals keep the b) are real misreadings.
+// null = no answer (no key, offline, busy, timeout) → whisper judges.
 import '../vendor/phonics-api.js';
 import PH from '../data/phonemes.json';
 import type { WordInfo } from '../game/tower';

@@ -16,10 +16,10 @@ const timesListeners: TimesListener[] = [];
 /** the last lines played (clip keys, for tests via window.__pj.said) */
 export const said: string[] = [];
 export const onTalk = (f: Listener) => { listeners.push(f); };
-/** a line starts playing (the fox's speech bubble shows its words) */
+/** a line starts playing (the fox's speech bubble used it; nothing listens since the bubble went on 2026-12-02) */
 export const onLine = (f: LineListener) => { lineListeners.push(f); };
-/** a line's clips are scheduled: when each one starts on the audio clock, and the clock now (the bubble shows each
- *  sentence when the fox starts saying it) */
+/** a line's clips are scheduled: when each one starts on the audio clock, and the clock now (the bubble showed each
+ *  sentence when the fox started saying it; nothing listens since 2026-12-02) */
 export const onLineTimes = (f: TimesListener) => { timesListeners.push(f); };
 export const isTalking = () => talking;
 function emit(on: boolean) { if (talking === on) return; talking = on; duck(on); listeners.forEach((f) => f(on)); }

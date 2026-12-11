@@ -12,7 +12,8 @@
 // misreading). Thresholds from tools/qa/stt_grid.py (28 words × 7 voices × 4 rooms):
 // correct readings 89% per try (child / adult English voices 89-99%, strongly Korean-accented 74-87%) vs 46% for the
 // transcript alone; the same word with another first sound passes 11-13%, other words 4%, Korean chatter 9%,
-// music / noise 0%. Leaning to "pass": after 3 real tries the turn passes anyway ("Good try!").
+// music / noise 0%. Leaning to "pass"; after 2 wrong tries the turn goes on WITHOUT the block ("Good try!", game.ts
+// MAX_MISSES — phonics-kit rule 2026-11-22).
 // whisper-base.en (77 MB vs 41 MB) did no better on this set.
 //
 // Speed: the audio is encoded once; one decoder pass for the prompt caches the audio side, the free transcript is a

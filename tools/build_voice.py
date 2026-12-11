@@ -1,9 +1,10 @@
 """Pre-made voice clips (no device speechSynthesis: the voice must be the same on every device).
 
-2026-11-20 (user: "Ava Multilingual · aiden 높이·빠르기 이걸로 통일"): the default engine is now `phonics-api` — tutor lines,
-Korean lines and the words the official recordings lack in ONE voice for all the phonics games: Azure Ava Multilingual
-through the company phonics-api, shaped to the old 'aiden' pitch/pace (phonics-kit tools/tts_voice.tutor; no retakes —
-Azure says what it is given). Run: /Users/jini/.local/bin/uv run --with numpy python tools/build_voice.py
+2026-11-20 (user: "Ava Multilingual · aiden 높이·빠르기 이걸로 통일"): the default engine is now `phonics-api` — the tutor
+voice of all the phonics games through the company phonics-api (phonics-kit tools/tts_voice.tutor): English lines in Azure
+Ava Multilingual shaped to the old 'aiden' pitch/pace; Korean lines, since 2026-12-02 (the user's pick), in the native
+ko-KR-SunHi:DragonHDLatestNeural +5 % (Ava read Korean with an English accent). Every take is read back and retaken with
+another wording until heard right (phonics-kit tutor_takes). Run: /Users/jini/.local/bin/uv run --with numpy python tools/build_voice.py
 `--engine qwen` = the previous company-TTS boy voice ('aiden', below), `--engine edge` = the old offline prototype.
 
 - Tutor lines + word clips: the company TTS (Qwen3-TTS, OpenAI-style /audio/speech), preset 'aiden' with a cheerful
@@ -11,8 +12,9 @@ Azure says what it is given). Run: /Users/jini/.local/bin/uv run --with numpy py
   → public/voice/t_<key>.mp3, w_<word>.mp3
 - First sounds: OFFICIAL FPR K letter-sound recordings copied from Phonics Island (public/fpr) → public/voice/s_<x>.mp3
   (TTS can't say a lone phoneme like /m/ reliably; the textbook recordings can.)
-- Words the lesson pack FP.K.U1L1 has (and /m/): the pack's own audio instead (tools/pack_voice.py, run at the end;
-  phonics-kit rule 2026-11-19) — the company TTS reads only the words the pack lacks (mitten, mailbox, the other lessons).
+- Words the ten lesson packs have (and their letter sounds): the packs' own audio instead (tools/pack_voice.py, run at the
+  end; phonics-kit rule 2026-11-19); rug, which no pack has, from Constella's recording (design/constella/, 2026-12-09) —
+  so no block word is read by TTS now.
 - The company TTS is unreliable on ONE word: a take can come back as "Ahh... meat.", "A mess.", a 7-second drawl, or
   "hat" without its h. Each take is read back with whisper-base.en (tools/qa/voice_check.ts) and retaken with the next
   instruction wording until it's heard as the word (the server caches identical requests, so a retake must change the
@@ -122,8 +124,9 @@ TUTOR = {
     'jump': 'Want to skip? Tap the jump button!',   # the jump button's guide (phonics-kit rule 2026-11-22, Phonics Match's line)
 }
 
-# Korean (core/lang.ts — the EN | 한 toggle next to Settings): every tutor line again, same voice, language 'ko'.
-# A value is the bubble text, or (bubble text, what the voice reads) where they differ: the letter m is read 엠.
+# Korean (core/lang.ts — the EN | 한 toggle on the title): every tutor line again, language 'ko', read by the Korean HD
+# voice (tts_voice.tutor → ko-KR-SunHi HD +5 %, 2026-12-02). A value is the line's text (voice.json `lines_ko`), or
+# (text, what the voice reads) where they differ: the letter m is read 엠.
 TUTOR_KO = {
     'hello': '안녕, 친구들! 매직 블록에 온 걸 환영해!',
     'pressstart': '스타트 버튼을 눌러 봐!',
@@ -363,9 +366,10 @@ def trim(raw, dst, target_db=-17, floor_db=-50):
 CACHE.mkdir(parents=True, exist_ok=True)
 chosen = {}
 if ENGINE == 'phonics-api':
-    # the unified tutor voice of the phonics games (user 2026-11-20): Azure Ava Multilingual through the company
-    # phonics-api, shaped to the old 'aiden' pitch + pace (phonics-kit tools/tts_voice.tutor) — English and Korean in one
-    # voice; the words the lesson pack has are replaced by its recordings below (pack_voice), letter sounds stay official
+    # the unified tutor voice of the phonics games (user 2026-11-20; phonics-kit tools/tts_voice.tutor): English in Azure
+    # Ava Multilingual through the company phonics-api, shaped to the old 'aiden' pitch + pace; Korean in ko-KR-SunHi HD
+    # +5 % (2026-12-02); the words the lesson packs have are replaced by their recordings below (pack_voice), letter
+    # sounds stay official
     sys.path.insert(0, str(pathlib.Path.home() / 'Documents/Jini/2026/Phonics/phonics-kit/tools'))
     import tts_voice  # noqa: E402
     import tutor_takes  # noqa: E402  — every take read back (whisper small), retaken with another wording until heard right

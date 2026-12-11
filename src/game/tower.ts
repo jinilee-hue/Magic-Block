@@ -1,5 +1,6 @@
 // The Jenga tower: 10-12 layers (the game's level, levels.ts) × 3 pastel blocks (Jenga proportions 7.5 : 1.5 : 2.5), each
-// painted with its word on all four sides. 11-17 blocks carry an m-word (of the lesson pack's 18: the next game brings the rest). The
+// painted with its word on all four sides. 11-17 blocks (the level's `m`) carry the lesson's sound word — `m` after
+// Lesson 1's /m/ (a lesson's deck: the next game brings the rest; a lesson with few words brings each at most twice). The
 // m-blocks are placed so the tower can always stand once every one of them is pulled out (per layer: none, one side,
 // the middle, or both sides — never "middle + a side"), so a correct pull never knocks it over; the big fall is saved
 // for the end.
@@ -15,12 +16,13 @@ export const L = 3, D = 1;
 export const H = Number(typeof location === 'undefined' ? 0 : new URLSearchParams(location.search).get('bh')) || 0.75;
 /** ?layers= (tests): every game tower has this many layers, whatever its level says (levels.ts) */
 export const LAYERS_Q = Number(typeof location === 'undefined' ? 0 : new URLSearchParams(location.search).get('layers')) || 0;
-/** the 10-layer tower (level 2): the screen fits at least this height, the title's words come from it */
+/** the 10-layer tower (levels 1-3): the screen fits at least this height, the title's words come from it */
 export const LAYERS = LAYERS_Q || 10;
 /** the title shows a taller tower than the game (user: "첫화면에는 갯수 더 많아도 괜찮은거 같은데", then "한단 빼자":
  *  11 layers): same blocks, logo and START centred over it, m-words on its front face */
 export const TITLE_LAYERS = 11;
-/** m-words in a 10-layer game (levels.ts mFor scales it with the layers) */
+/** m-words in a 10-layer tower: the title's preview and ?layers= tests (levels.ts mFor scales it); a game takes its
+ *  level's `m` */
 export const M_PER_GAME = 14;
 const DG = 0.035, HG = 0.012;                // gaps between blocks / layers
 
@@ -303,7 +305,7 @@ export class Tower {
     return !!hit && hit.object === b.mesh;
   }
 
-  /** screen box (CSS px) of one layer of the tower: for placing bubbles beside it */
+  /** screen box (CSS px) of one layer of the tower: for placing the wrong block's letter pop beside it (hud.letterPop) */
   layerScreenBox(layer: number) {
     const y = H / 2 + layer * H;
     let x0 = Infinity, x1 = -Infinity, ys = 0;

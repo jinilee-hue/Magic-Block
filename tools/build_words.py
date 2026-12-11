@@ -1,4 +1,5 @@
-"""Build src/data/words.json — the 44 Jenga block words: the lesson pack FP.K.U1L1 m-words (18) + 26 words with no m.
+"""Build src/data/words.json — Lesson 1's 44 Jenga block words: the lesson pack FP.K.U1L1 m-words (18) + 26 words with no m;
+and Lessons 2-10 from the Constella lesson packs (below, "Lessons 2-10").
 
 Source: SAD·FPR 단어 연구 자료집 v1.0 → ~/dev/sadfpr-studio/data/b2_book_FPRK.json (words: lemma → printed/picture pages;
 rows: lemma → page + lesson; lu: lesson → unit; cards: picture-card pages).

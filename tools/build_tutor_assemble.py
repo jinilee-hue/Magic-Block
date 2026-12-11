@@ -235,7 +235,8 @@ def run(cache: Path, out: Path, poses: dict):
         meta['poses'][name]['muzzle'] = {'sx': x, 'sy': 0, 'sw': int(pt.shape[1]), 'sh': int(pt.shape[0]), 'x': round(fx, 1), 'y': round(fy, 1)}
         x += pt.shape[1] + 4
     Image.fromarray(atlas, 'RGBA').save(out / 'muzzle.webp', 'WEBP', quality=94, alpha_quality=100, method=6)
-    # where the standing fox's head is (fractions of the frame): the speech bubble sits above it
+    # where the standing fox's head is (fractions of the frame): it placed the speech bubble above it (the bubble went on
+    # 2026-12-02; nothing in src/ reads this top-level `head` now — the rig's head point is another one)
     t = meta['poses']['teach']
     ta = placed['teach']['img'][..., 3]
     head_top = float(np.nonzero((ta > 127).any(1))[0].min()) + t['y']

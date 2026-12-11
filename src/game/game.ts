@@ -1,5 +1,5 @@
 // Game flow: two players take turns. Pick a block whose word starts with m → it slides out, floats up big, the fox
-// says it, and the player must read it aloud (on-device speech recognition) before the turn passes. A block that
+// says it, and the player must read it aloud (phonics-api, else whisper on the device) to keep it. A block that
 // doesn't start with m won't come out: it sticks, the fox says its first sound, and the turn goes to the friend.
 // When every m-block is out the tower falls ("와르르") and the player with more blocks wins.
 // Three wrong blocks in a game (✕ marks on the player's card; two at level 6) and the tower falls on that player: the
@@ -45,8 +45,8 @@ const MAX_MISSES = 2;
 /** how long the mic waits for a voice: the first try, and after the fox read the word again (silence: ~20 s in all
  *  with the lines, then the turn goes on without the block) */
 const WAIT_MS = [7000, 8000];
-/** the m-words still to come on this device: each game takes the next 11-17 (levels.ts mFor) of the lesson pack's 18 m-words;
- *  Lessons 2-10 keep their own deck (their sound's words) */
+/** the m-words still to come on this device: each game takes the next 11-17 (the level's `m`, levels.ts LEVELS) of the
+ *  lesson's sound words (Lesson 1: the lesson pack's 18 m-words); Lessons 2-10 keep their own deck (their sound's words) */
 const deckKey = (lesson: number) => (lesson === 1 ? 'pj.mdeck.v1' : `pj.mdeck.v1.L${lesson}`);
 
 /** an FPR K lesson (words.json `lessons`; Lesson 1 = the /m/ blocks): its sound, the letters shown with it ('Mm', 'Aa'),
@@ -102,8 +102,8 @@ export class Game {
   test = { fake: false, heard: [] as Heard[], log: [] as string[] };
   /** test hook (?m=map,mug): these m-words are in the next tower whatever the deck says */
   forceM: string[] = [];
-  /** the level the next START plays (one for the device, levels.ts; ?level=N sets it for a test) and the poor games in a
-   *  row before it */
+  /** the level the next START plays (one for the device, levels.ts; ?lesson=N / &step=K links set it, main.ts) and the
+   *  poor games in a row before it */
   lv = loadLevel();
   /** the level of the game being played (its step and its lesson) */
   private playing: Level = LEVELS[0];

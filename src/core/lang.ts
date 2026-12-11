@@ -1,8 +1,8 @@
 // Language of the fox (user: "게임화면에 영어와 한국어 선택할수 있는 버튼 넣어야해"; 2026-11-22 "화면 글자는 모두 영어로"):
-// the EN | 한 toggle switches the fox's voice and its speech bubble only; every other screen word stays English in both
-// (the word blocks, word sounds and letter sounds are English anyway). The toggle sits in the corner bar on the title
-// only; a first visit starts in Korean and the choice is kept on the device. Voice: core/audio.ts plays 'k:<line>' for
-// 't:<line>' in Korean (tools/build_voice.py); bubble text: voice.json `lines` / `lines_ko`; screen words: UI below,
+// the EN | 한 toggle switches the fox's voice only (its speech bubble went on 2026-12-02); every screen word stays English
+// in both (the word blocks, word sounds and letter sounds are English anyway). The toggle sits in the corner bar on the
+// title only; a first visit starts in Korean and the choice is kept on the device. Voice: core/audio.ts plays 'k:<line>'
+// for 't:<line>' in Korean (tools/build_voice.py); line texts: voice.json `lines` / `lines_ko`; screen words: UI below,
 // put on elements with data-i18n / data-i18n-aria.
 export type Lang = 'en' | 'ko';
 

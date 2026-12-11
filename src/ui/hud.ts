@@ -1,4 +1,5 @@
-// DOM layer: player cards, the fox's speech bubble, read-aloud mic, the picture card, the reset-view button, result book.
+// DOM layer: player cards, read-aloud mic, the picture card, the reset-view button, result book (no fox speech bubble
+// since 2026-12-02: the lit player card shows whose turn it is).
 import { sfx } from '../core/audio';
 import { t, lang, onLang, setLang } from '../core/lang';
 import { onTalk } from '../core/speech';
@@ -21,7 +22,7 @@ export class Hud {
   private cards = [$('#p1'), $('#p2')];
   /** each player's animal (ui/animals.ts id) */
   private animals: [string, string] = ['bunny', 'kitty'];
-  /** the fox's speech bubble (replaces the old "Player 1's Turn" banner) */
+  /** the read-aloud controls (listen again, mic, jump) */
   private read = $('#read');
   private mic = $('#btnMic');
   private jumpBtn = $('#btnJump');
@@ -47,7 +48,7 @@ export class Hud {
     this.jumpBtn.addEventListener('click', (e) => { e.stopPropagation(); this.onJump(); });
     this.howBtn.addEventListener('click', (e) => { e.stopPropagation(); this.onHowSkip(); });
     $('#btnReset').addEventListener('click', () => { sfx('tick'); this.onResetView(); });
-    // EN | 한: the fox's voice and its bubble (core/lang.ts) — in the corner bar, on the title only
+    // EN | 한: the fox's voice (core/lang.ts) — in the corner bar, on the title only
     const langBtn = $('#btnLang');
     const syncLang = () => {
       const ko = lang() === 'ko';
