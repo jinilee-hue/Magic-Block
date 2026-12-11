@@ -98,8 +98,8 @@
 - 목소리: 튜터 대사(영어·한국어 각 65줄 = 기본 40줄 + 레슨 대사 25줄: 자음 레슨 s t p n c f d마다 rule·look·allout 3줄, 단모음 레슨용 4줄) = phonics-api TTS.
   영어는 `en-US-AvaMultilingualNeural`을 예전 `aiden`의 높이·빠르기로 맞춘 목소리(파닉스 게임 공통 튜터 목소리), 한국어는 2026-12-02부터
   `ko-KR-SunHi:DragonHDLatestNeural` +5 %(SSML; 사용자가 다섯 목소리 중 고름 — Ava의 한국어는 영어 억양이었음). 둘 다 phonics-kit `tools/tts_voice.py`,
-  `src/data/voice.json`의 `voice`에는 영어 목소리 이름만 적힘. 한국어 대사는 2026-12-02에 부드럽게 다듬음(블럭 → 블록) — 레슨 1의 rule·allout
-  두 줄만 아직 "블럭"(다시 녹음해야 바뀜).
+  `src/data/voice.json`의 `voice`에는 영어 목소리 이름만 적힘. 한국어 대사는 2026-12-02에 부드럽게 다듬음(블럭 → 블록), 레슨 1의 rule·allout
+  두 줄도 2026-12-11에 "블록"으로 다시 녹음.
   단어 = 10개 레슨팩의 공식 녹음(`tools/pack_voice.py`, 레슨 순서라 레슨 1 단어는 FP.K.U1L1 것), 레슨팩에 없는 rug만 Constella 승인 녹음
   (`design/constella/rug.mp3`, 2026-12-09) — TTS로 읽는 단어는 없음. 낱소리 = 각 레슨팩 음가(m a s t p n i c f d), 그 밖의 첫소리 = FPR K 공식 녹음.
   튜터 목소리는 만들 때 whisper로 다시 들어 보고, 다르게 들리면 표현을 바꿔 다시 만듭니다(`tools/build_voice.py` → phonics-kit `tutor_takes.py`). `--engine qwen`은 예전 사내 TTS `aiden`.
