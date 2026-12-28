@@ -74,14 +74,14 @@ export class Hud {
     this.hideCard();
   }
 
-  /** the game's lesson and level under the logo (display only — levels.ts; "LESSON 2 · Aa" over "LEVEL 1"), and the ✕
-   *  marks a player has at it (2 at level 6) */
+  /** the game's level and the lesson's letters under the logo (display only — levels.ts): "LEVEL 1 Mm", no "LESSON n"
+   *  (user 2026-12-28: "레슨 표시하지마" → "매직블럭에도 레벨과 음가만", like Croco Phonics' "Level 1 Mm"), and the ✕ marks
+   *  a player has at it (2 at level 6) */
   setLevel(n: number, strikes: number, lesson: { n: number; letters: string } = { n: 1, letters: 'Mm' }) {
     const el = $('#level');
     el.querySelector('.lt-level b')!.textContent = String(n);
-    el.querySelector('.lt-lesson b')!.textContent = String(lesson.n);
-    el.querySelector('.lt-lesson i')!.textContent = lesson.letters;
-    el.setAttribute('aria-label', `Lesson ${lesson.n} ${lesson.letters}, level ${n}`);
+    el.querySelector('.lt-ltr')!.textContent = lesson.letters;
+    el.setAttribute('aria-label', `Level ${n}, ${lesson.letters}`);
     this.cards.forEach((c) => c.querySelectorAll<HTMLElement>('.strikes i').forEach((m, i) => { m.hidden = i >= strikes; }));
   }
 

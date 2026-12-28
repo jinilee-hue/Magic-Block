@@ -40,7 +40,7 @@
 
   탑은 원래 10층(30블럭) 밑으로 줄지 않는다(2026-11-23, 사용자: 블럭이 적으면 허전함). 1단계는 m블럭만 적고 나머지는 다른 단어 —
   레슨 1이면 Unit 1의 다른 레슨(a · s · t · p …) 단어와 레슨팩의 m 없는 단어라 다음 레슨 예습이 된다.
-  로고 아래 LESSON n · Aa / LEVEL n(보기만).
+  로고 아래 'LEVEL n Aa'(레벨과 레슨 글자, 보기만 — 2026-12-28 'LESSON n'을 뺐다. Croco Phonics의 'Level 1 Mm'과 같은 방식).
 - 레슨 링크(2026-12-10, `src/main.ts`): `?lesson=N`은 그 레슨 자체의 링크(Constella 레슨별 콘텐츠용) — 이 기기에 저장된 레슨이 N이면 거기까지 간 레벨에서 이어 하고, 다른 레슨이면 N의 레벨 1부터. `&step=K`(또는 예전처럼 `?level=K`)는 레벨을 정함(테스트·시연). 다음 START가 그 레슨·레벨로 하고, 판이 끝나면 평소처럼 다음 레슨·레벨이 저장됨.
 - 판이 끝나면(결과 화면) 파닉스 공통 진도 `phonics.progress`에 기록(`src/vendor/phonics-progress.js` = phonics-kit 사본, 레벨이 바뀌면 `setLevel`): `PhonicsProgress.played('magic-block', { words, lost, unread, misses, p1, p2, stars1, stars2, winner, toppled, level, lesson, time })`. 중간에 나간 판은 기록하지 않음.
 
